@@ -1,7 +1,7 @@
 [ui]
-permission_mode = "always-approve"
+permission_mode = "auto"
 
-# Shell ask rules still apply in always-approve; the same asks as Claude's.
+# The same asks as Claude's. Always-approve skips them, so Grok runs in auto.
 [permission]
 ask = [
   "Bash(git commit *)",

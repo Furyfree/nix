@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Codex PermissionRequest hook: approve a lone gh api read. Anything with a
+# write flag or a second command goes to the user.
+cmd=$(jq -r '.tool_input.command // empty | if type == "array" then join(" ") else . end')
+bare=$(sed -E "s/'[^']*'//g; s/\"[^\"]*\"//g" <<<"$cmd")
+[[ $bare == "gh api "* ]] || exit 0
+[[ $bare =~ [\;\&\|\`\$\<\>] || $bare == *$'\n'* ]] && exit 0
+[[ " $bare" =~ \ (-X|--method|-f|-F|--field|--raw-field|--input) ]] && exit 0
+echo '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"allow"}}}'

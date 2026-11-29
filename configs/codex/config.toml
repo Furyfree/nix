@@ -1,2 +1,10 @@
 approval_policy = "on-request"
 sandbox_mode = "danger-full-access"
+
+# Lets gh api reads past rules/workstation.rules; trust it once with /hooks.
+[[hooks.PermissionRequest]]
+matcher = "^Bash$"
+
+[[hooks.PermissionRequest.hooks]]
+type = "command"
+command = '"$HOME/Projects/nix/configs/codex/approve-gh-reads"'

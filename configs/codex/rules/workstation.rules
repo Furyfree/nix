@@ -1,0 +1,5 @@
+# The same asks as Claude's. Rules match only a command's first words, so
+# every gh api asks; approve-gh-reads answers yes for reads.
+prefix_rule(pattern = ["git", ["commit", "push", "tag"]], decision = "prompt")
+prefix_rule(pattern = ["gh", "pr", "create"], decision = "prompt")
+prefix_rule(pattern = ["gh", "api"], decision = "prompt")

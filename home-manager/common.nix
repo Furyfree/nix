@@ -88,6 +88,7 @@ in
       ".zshenv".source = link "zsh/.zshenv";
       # Atuin keeps its config next to its database in ~/.atuin.
       ".atuin/config.toml".source = link "atuin/config.toml";
+      ".codex/rules/workstation.rules".source = link "codex/rules/workstation.rules";
     }
     // lib.genAttrs [ "pull-projects" "nix-workstation" ] (name: {
       target = ".local/bin/${name}";
