@@ -11,7 +11,15 @@
       "git tag *": "ask",
       "git reset --hard*": "ask",
       "gh pr create *": "ask",
-      "gh api *": "ask",
+      "gh api -f*": "ask",
+      "gh api -F*": "ask",
+      "gh api * -f*": "ask",
+      "gh api * -F*": "ask",
+      "gh api *--field*": "ask",
+      "gh api *--raw-field*": "ask",
+      "gh api *-X*": "ask",
+      "gh api *--method*": "ask",
+      "gh api *--input*": "ask",
       "sudo *": "ask"
     },
     "doom_loop": "ask"
