@@ -11,6 +11,9 @@ hl.monitor({
     mode = "3840x2160@240",
     position = "0x0",
     scale = 1.25,
+    -- Adaptive-Sync only for fullscreen windows such as games: on an OLED a
+    -- changing refresh rate makes dark areas flicker.
+    vrr = 2,
 })
 hl.monitor({
     output = "desc:BNQ BenQ XL2720Z SCE00737SL0",

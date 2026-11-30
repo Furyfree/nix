@@ -12,6 +12,9 @@ output "Microstep MPG322UX OLED 0x01010101" {
     scale 1.25
     position x=0 y=0
     focus-at-startup
+    // Adaptive-Sync only for windows that ask for it below: on an OLED a
+    // changing refresh rate makes dark areas flicker.
+    variable-refresh-rate on-demand=true
     // Three new windows fit side by side before the view scrolls.
     layout {
         default-column-width {
@@ -38,6 +41,12 @@ workspace "side-2" { open-on-output "PNP(BNQ) BenQ XL2720Z SCE00737SL0"; }
 workspace "side-3" { open-on-output "PNP(BNQ) BenQ XL2720Z SCE00737SL0"; }
 workspace "side-4" { open-on-output "PNP(BNQ) BenQ XL2720Z SCE00737SL0"; }
 workspace "side-5" { open-on-output "PNP(BNQ) BenQ XL2720Z SCE00737SL0"; }
+
+// Steam games run under Proton.
+window-rule {
+    match app-id=r#"^steam_app_"#
+    variable-refresh-rate true
+}
 
 // The NuPhy has US keycaps; AltGr+a/o/' types å/ø/æ as Option does on macOS.
 input {
