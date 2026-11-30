@@ -53,11 +53,17 @@
         "cuda_nvrtc"
         "libcublas"
         "libnvvm"
+        "cuda_nvml_dev"
       ];
-      # Local models on CUDA. Building for the RTX 3080 alone keeps the local
-      # CUDA build short.
-      cudaCapabilities = [ "8.6" ];
     };
+  };
+
+  # The NixOS CUDA team's cache has llama.cpp and btop built with CUDA for
+  # nixpkgs' default GPU list; setting cudaCapabilities misses it and builds
+  # locally.
+  nix.settings = {
+    substituters = [ "https://cache.nixos-cuda.org" ];
+    trusted-public-keys = [ "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=" ];
   };
 
   # The RTX 3080 runs Whisper's recommended large model; others keep small.
