@@ -323,6 +323,12 @@ prepare() {
   saved=$(mktemp -d)
   cp -- "$repo/flake.lock" "$repo/nixos/pins/_sources/generated.json" "$saved/"
   trap finish EXIT
+  # gh's login lifts GitHub's limit of 60 anonymous API calls an hour per
+  # network address, which nix flake update and nvfetcher otherwise hit.
+  github_token=$(gh auth token 2>/dev/null) || github_token=
+  if [[ -n $github_token ]]; then
+    export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG$'\n'}access-tokens = github.com=$github_token"
+  fi
 }
 
 finish() {
@@ -410,7 +416,7 @@ quietly() {
 # nvfetcher runs in the checkout, since claude-desktop.sh's path is relative.
 # The summary at the end lists what changed.
 bump_pins() {
-  local filter=()
+  local filter=() keys=()
   if (($#)); then
     filter=(--filter "^($(IFS='|'; printf '%s' "$*"))\$")
   fi
@@ -420,7 +426,12 @@ bump_pins() {
     before=$(mktemp -d)
     trap 'rm -rf -- "$before"' EXIT
     cp -- nixos/pins/_sources/generated.nix nixos/pins/_sources/generated.json "$before/"
-    quietly nix develop path:. -c nvfetcher --config nixos/pins/nvfetcher.toml --build-dir nixos/pins/_sources "${filter[@]}"
+    # nvchecker reads a token only from a key file, not from NIX_CONFIG.
+    if [[ -n $github_token ]]; then
+      printf '[keys]\ngithub = "%s"\n' "$github_token" >"$before/keys.toml"
+      keys=(--keyfile "$before/keys.toml")
+    fi
+    quietly nix develop path:. -c nvfetcher --config nixos/pins/nvfetcher.toml --build-dir nixos/pins/_sources "${filter[@]}" "${keys[@]}"
     if ! quietly nix develop path:. -c nixos/pins/claude-desktop.sh \
       "$(jq -r '."claude-desktop".version' nixos/pins/_sources/generated.json)" \
       "$(jq -r '."claude-desktop".src.sha256' nixos/pins/_sources/generated.json)"; then
