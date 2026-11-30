@@ -9,6 +9,7 @@
         'AgileBits.1Password'
         'AgileBits.1Password.CLI'
         'ZedIndustries.Zed'
+        'PlummersSoftwareLLC.TMOG'
         # Word, Excel and PowerPoint only, as on the Mac.
         @{
             Id   = 'Microsoft.Office'
