@@ -24,18 +24,18 @@
   };
   computer-use-linux = {
     pname = "computer-use-linux";
-    version = "0.7.60";
+    version = "0.7.66";
     src = fetchurl {
-      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.60/computer-use-linux-x86_64-unknown-linux-gnu";
-      sha256 = "sha256-Y/pTJvi8da9mGPVmGz5NBr0hmmLkW0kltokwlZjD438=";
+      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.66/computer-use-linux-x86_64-unknown-linux-gnu";
+      sha256 = "sha256-HK6YOawwIQ4w36Cej9V5iGHWEl9uIjVwE76G3qP60cw=";
     };
   };
   computer-use-linux-indicator = {
     pname = "computer-use-linux-indicator";
-    version = "0.7.60";
+    version = "0.7.66";
     src = fetchurl {
-      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.60/computer-use-linux-indicator-x86_64-unknown-linux-gnu";
-      sha256 = "sha256-Nc0A2yUjUdLwnVxf5VwHMZgcIPjBIeuBTJDOBAUK3Lo=";
+      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.66/computer-use-linux-indicator-x86_64-unknown-linux-gnu";
+      sha256 = "sha256-zbJV+yUVAuuulmcXKWQyZP7H4iOMUSyTH1EKd/8prfo=";
     };
   };
   dockur-windows = {
@@ -48,18 +48,18 @@
   };
   effectcraft = {
     pname = "effectcraft";
-    version = "0.25.1";
+    version = "0.26.0";
     src = fetchurl {
-      url = "https://github.com/storytold/effectcraft/releases/download/v0.25.1/effectcraft-0.25.1-linux-x86_64.tar.gz";
-      sha256 = "sha256-byn/fgNZkJ/h2/b9PP2EMKA2I0m2EsXrLPyP7nueJ2A=";
+      url = "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-linux-x86_64.tar.gz";
+      sha256 = "sha256-0XYDXv1auwqLVeOHUEqpz3HQC0+9Vi0g9o+t9v7HN1c=";
     };
   };
   filmcraft = {
     pname = "filmcraft";
-    version = "0.20.1";
+    version = "0.21.0";
     src = fetchurl {
-      url = "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-linux-x86_64.tar.gz";
-      sha256 = "sha256-Pk/qPLjUc+aPGJoKh5K6RhYPq1B62rOriSAHP9QfJPo=";
+      url = "https://github.com/storytold/filmcraft/releases/download/v0.21.0/filmcraft-0.21.0-linux-x86_64.tar.gz";
+      sha256 = "sha256-QCP4yGTuK/m2YxnNW25xnmbF9JuJJyCueL9iJTr4050=";
     };
   };
   librepods = {
@@ -84,10 +84,10 @@
   };
   soundcraft = {
     pname = "soundcraft";
-    version = "0.20.1";
+    version = "0.21.0";
     src = fetchurl {
-      url = "https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-linux-x86_64.tar.gz";
-      sha256 = "sha256-yu/PhcTxE4cX1ZLTHOW+B/L8phbsNtY/rGdgze++KKk=";
+      url = "https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-linux-x86_64.tar.gz";
+      sha256 = "sha256-hlwAQwX4cE/FVouUoo229s5cKAmgo840oC9iwH/az5g=";
     };
   };
 }
