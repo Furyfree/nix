@@ -17,7 +17,9 @@ select = ["E", "F", "I", "UP", "B"]
 testpaths = ["tests"]
 # The launcher and tests import the installer package beside them.
 pythonpath = ["."]
-addopts = "-n auto"
+# loadgroup hands tests out one at a time, so the slow real-Nix tests spread
+# across workers instead of queueing on one.
+addopts = "-n auto --dist loadgroup"
 
 [tool.basedpyright]
 pythonVersion = "3.14"
