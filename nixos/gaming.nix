@@ -32,4 +32,18 @@
     "steam-unwrapped"
     "wowup-cf"
   ];
+
+  # Replaces Lutris' own shortcut: Wine names Battle.net's window after its
+  # .exe, and StartupWMClass gives the bar its icon. Lutris installs the icon.
+  home-manager.sharedModules = [
+    {
+      xdg.desktopEntries.battlenet = {
+        name = "Battle.net";
+        exec = "env LUTRIS_SKIP_INIT=1 lutris lutris:rungame/battlenet";
+        icon = "lutris_battlenet";
+        categories = [ "Game" ];
+        settings.StartupWMClass = "battle.net.exe";
+      };
+    }
+  ];
 }

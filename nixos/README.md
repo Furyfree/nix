@@ -144,7 +144,8 @@ Obsidian's are missing. Run `systemctl --user restart noctalia`, then
   Restart Heroic, then Select Theme → `matugen`.
 - Lutris: add Battle.net (+ → search Lutris for Battle.net → install), sign
   in and install World of Warcraft; WowUp manages its addons, and wow-ui in
-  `~/Projects` their settings, as its README says.
+  `~/Projects` their settings, as its README says. Then right-click
+  Battle.net → Delete application menu shortcut; `gaming.nix` has its own.
 
 ### Projects and homelab
 
