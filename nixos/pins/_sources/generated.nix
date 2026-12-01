@@ -62,18 +62,6 @@
       sha256 = "sha256-QCP4yGTuK/m2YxnNW25xnmbF9JuJJyCueL9iJTr4050=";
     };
   };
-  librepods = {
-    pname = "librepods";
-    version = "4ed49df0b301ac3e6fba9c81dfbbb6726cc52201";
-    src = fetchFromGitHub {
-      owner = "harveywuk";
-      repo = "librepods";
-      rev = "4ed49df0b301ac3e6fba9c81dfbbb6726cc52201";
-      fetchSubmodules = false;
-      sha256 = "sha256-Ygoqz5lnGMwZkys+Q4c4pyAUI0llvpGZ/ij5E91CkAg=";
-    };
-    date = "2026-08-26";
-  };
   photocraft = {
     pname = "photocraft";
     version = "0.23.1";

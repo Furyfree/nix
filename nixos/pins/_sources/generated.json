@@ -104,27 +104,6 @@
         },
         "version": "0.21.0"
     },
-    "librepods": {
-        "cargoLock": null,
-        "date": "2026-08-26",
-        "extract": null,
-        "name": "librepods",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "deepClone": false,
-            "fetchSubmodules": false,
-            "leaveDotGit": false,
-            "name": null,
-            "owner": "harveywuk",
-            "repo": "librepods",
-            "rev": "4ed49df0b301ac3e6fba9c81dfbbb6726cc52201",
-            "sha256": "sha256-Ygoqz5lnGMwZkys+Q4c4pyAUI0llvpGZ/ij5E91CkAg=",
-            "sparseCheckout": [],
-            "type": "github"
-        },
-        "version": "4ed49df0b301ac3e6fba9c81dfbbb6726cc52201"
-    },
     "photocraft": {
         "cargoLock": null,
         "date": null,

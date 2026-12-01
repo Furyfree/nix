@@ -21,6 +21,17 @@
       url = "github:nix-community/NixOS-WSL";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # The AirPods daemon; the commit with its Home Manager fix until a release
+    # has it: https://github.com/Furyfree/nix/issues/139.
+    pods = {
+      url = "github:superultrainc/pods/cad7f70f34a57b39a9641aa56c8ae1da61fa4982";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Our fork of the Noctalia plugin for pods.
+    noctalia-pods = {
+      url = "github:Furyfree/noctalia-pods";
+      flake = false;
+    };
   };
 
   outputs =
@@ -61,8 +72,11 @@
                   home-manager.nixosModules.home-manager
                   installation
                   {
-                    home-manager.useGlobalPkgs = true;
-                    home-manager.useUserPackages = true;
+                    home-manager = {
+                      useGlobalPkgs = true;
+                      useUserPackages = true;
+                      extraSpecialArgs = { inherit inputs; };
+                    };
                   }
                 ]
                 ++ nixpkgs.lib.optional (builtins.pathExists localDesktop) localDesktop
@@ -144,6 +158,7 @@
       homeConfigurations = nixpkgs.lib.optionalAttrs (builtins.pathExists ubuntuUser) {
         ubuntu = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          extraSpecialArgs = { inherit inputs; };
           modules = [
             ./ubuntu/home.nix
             ubuntuUser

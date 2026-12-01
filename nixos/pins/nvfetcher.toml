@@ -45,11 +45,6 @@ src.github = "storytold/photocraft"
 src.prefix = "v"
 fetch.url = "https://github.com/storytold/photocraft/releases/download/v$ver/photocraft-$ver-linux-x86_64.tar.gz"
 
-# The fork that Noctalia's airpods plugin uses; devices.nix patches it.
-[librepods]
-src.git = "https://github.com/harveywuk/librepods"
-fetch.github = "harveywuk/librepods"
-
 # The Windows VM's Dockur image, by its release tag; bin/windows-vm.nix uses
 # the version only, and Docker pulls the image at the VM's next start.
 [dockur-windows]

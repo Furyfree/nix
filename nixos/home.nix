@@ -51,7 +51,6 @@ in
           "math.desktop" = pkgs.libreoffice;
           "remote-viewer.desktop" = pkgs.virt-viewer;
           "dev.noctalia.Noctalia.desktop" = config.programs.noctalia.package;
-          "me.kavishdevar.librepods.desktop" = pkgs.librepods;
         }
       // lib.genAttrs [ "chatgpt" "fotmob" "google-maps" ] (name: {
         target = "icons/hicolor/512x512/apps/webapp-${name}.png";
