@@ -1,81 +1,12 @@
-# AirPods through the LibrePods fork that Noctalia's airpods plugin uses,
-# browser access to NuPhy and Wooting keyboard settings, and external monitor
+# Browser access to NuPhy and Wooting keyboard settings, and external monitor
 # brightness through ddcutil.
 { pkgs, ... }:
 
-let
-  pin = (pkgs.callPackage ./pins/_sources/generated.nix { }).librepods;
-in
 {
-  # The harveywuk fork adds the status file, librepods-ctl commands and the
-  # headless daemon; the patch is the one the COPR package carried. ./pins/
-  # holds its commit and npin bumps it.
-  nixpkgs.overlays = [
-    (_: prev: {
-      librepods = prev.librepods.overrideAttrs (old: {
-        version = "0-unstable-${pin.date}";
-        inherit (pin) src;
-        sourceRoot = "source";
-        patches = [ ./librepods-fix-a2dp-profile-selection.patch ];
-        buildInputs = old.buildInputs ++ [ prev.qt6.qtdeclarative ];
-        cmakeFlags = [ (prev.lib.cmakeBool "BUILD_TESTING" true) ];
-        doCheck = true;
-        preCheck = ''
-          export QT_QPA_PLATFORM=offscreen HOME=$TMPDIR XDG_RUNTIME_DIR=$TMPDIR/run
-          mkdir -m 0700 -p $XDG_RUNTIME_DIR
-        '';
-      });
-    })
-  ];
-
-  environment.systemPackages = [
-    pkgs.librepods
-    pkgs.ddcutil
-  ];
+  environment.systemPackages = [ pkgs.ddcutil ];
 
   # Loads i2c-dev and creates the i2c group that ddcutil's rules use.
   hardware.i2c.enable = true;
-
-  # The COPR package's user unit; it skips machines without Bluetooth.
-  systemd.user.services.librepods = {
-    description = "librepods AirPods daemon";
-    # The AAP link needs BlueZ and a session bus from the graphical session.
-    after = [ "graphical-session.target" ];
-    partOf = [ "graphical-session.target" ];
-    wantedBy = [ "graphical-session.target" ];
-    unitConfig.ConditionPathExistsGlob = "/sys/class/bluetooth/hci*";
-    # Qt's debug category fires on every BLE advertisement.
-    environment.QT_LOGGING_RULES = "openpods.debug=false";
-    serviceConfig = {
-      ExecStart = "${pkgs.librepods}/bin/librepods --headless";
-      Restart = "on-failure";
-      RestartSec = 5;
-      # The status file carries the AirPods identity.
-      UMask = "0077";
-      StateDirectory = "librepods";
-      StateDirectoryMode = "0700";
-      ConfigurationDirectory = "AirPodsTrayApp";
-      ConfigurationDirectoryMode = "0700";
-      ProtectSystem = "strict";
-      ProtectHome = "read-only";
-      # The control socket lives in the runtime directory.
-      ReadWritePaths = "%t";
-      PrivateTmp = true;
-      NoNewPrivileges = true;
-      CapabilityBoundingSet = "";
-      RestrictSUIDSGID = true;
-      RestrictNamespaces = true;
-      LockPersonality = true;
-      SystemCallArchitectures = "native";
-      ProtectKernelTunables = true;
-      ProtectKernelModules = true;
-      ProtectKernelLogs = true;
-      ProtectControlGroups = true;
-      ProtectClock = true;
-      ProtectHostname = true;
-      RestrictAddressFamilies = "AF_UNIX AF_BLUETOOTH AF_NETLINK";
-    };
-  };
 
   # uaccess must sort before systemd's 73-seat-late.rules, so these keep their
   # 70- names instead of NixOS's 99-local.rules. Replug keyboards after a rebuild.

@@ -93,12 +93,51 @@
         "type": "github"
       }
     },
+    "noctalia-pods": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796128356,
+        "narHash": "sha256-4fheqjsNe0mBojRld8URI7MSpc5rJfEi72iZO7FGSZo=",
+        "owner": "Furyfree",
+        "repo": "noctalia-pods",
+        "rev": "6c6017c3f8207ed9b5725bd44c9b6030dd2e1525",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Furyfree",
+        "repo": "noctalia-pods",
+        "type": "github"
+      }
+    },
+    "pods": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796134006,
+        "narHash": "sha256-s6b0yVixkl46y5PG3t94T5mg9RaK+fLaZ4Dz1riMjGc=",
+        "owner": "superultrainc",
+        "repo": "pods",
+        "rev": "cad7f70f34a57b39a9641aa56c8ae1da61fa4982",
+        "type": "github"
+      },
+      "original": {
+        "owner": "superultrainc",
+        "repo": "pods",
+        "rev": "cad7f70f34a57b39a9641aa56c8ae1da61fa4982",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
+        "noctalia-pods": "noctalia-pods",
+        "pods": "pods",
         "strata": "strata"
       }
     },

@@ -88,7 +88,8 @@ show_condition = false
 type = "noctalia/screen_recorder:recorder"
 
 [widget.airpods]
-type = "harveywuk/airpods:airpods"
+type = "hypermist/pods:bar"
+show_battery_percent = true
 
 [widget.drives]
 type = "aristides/udiskie:status"
@@ -96,7 +97,6 @@ type = "aristides/udiskie:status"
 [widget.tray]
 detached_panel = true
 drawer = true
-hidden = ["Librepods"]
 
 [widget.volume]
 show_label = false
@@ -213,7 +213,7 @@ enabled = [
     "noctalia/screen_recorder",
     "noctalia/timer",
     "felipeartur/ai-usagebar",
-    "harveywuk/airpods",
+    "hypermist/pods",
     "umedbazarov/crashes",
     "tphilippot/git_companion",
     "profidev/hypr-screen-mirror",
@@ -247,9 +247,9 @@ manager_open_near_click = true
 panel_open_near_click = true
 panel_placement = "floating"
 
-[plugin_settings."harveywuk/airpods"]
+[plugin_settings."hypermist/pods"]
+panel_open_near_click = true
 panel_placement = "floating"
-panel_position = "auto"
 
 [plugin_settings."noctalia/notes"]
 panel_position = "top_right"

@@ -114,9 +114,12 @@ Obsidian's are missing. Run `systemctl --user restart noctalia`, then
 - Fastmail calendar, in Noctalia's settings: a CalDAV account with ID
   `fastmail`, your login and `https://caldav.fastmail.com/dav/`, and a
   calendar-only app password saved through its keyring option.
-- AirPods: pair them in Noctalia's Bluetooth panel. If LibrePods shows their
-  battery but they are missing from the audio outputs, only the battery link
-  is up. `bluetoothctl devices Connected` shows their address; then
+- AirPods: pair them in Noctalia's Bluetooth panel. If the bar shows their
+  battery but they are missing from the audio outputs, WirePlumber may have
+  saved their profile as off: delete their `bluez_card.` line in
+  `~/.local/state/wireplumber/default-profile` and run
+  `systemctl --user restart wireplumber`. Otherwise only the battery link is
+  up. `bluetoothctl devices Connected` shows their address; then
   `bluetoothctl trust <address>` and `bluetoothctl connect <address>`. If that
   fails, `bluetoothctl remove <address>`, open the case, hold its button until
   the light flashes white, and pair them again.
@@ -161,6 +164,6 @@ Obsidian's are missing. Run `systemctl --user restart noctalia`, then
 
 - Suspend, hibernate (`systemctl hibernate`) and resume, then the boot menu.
 - Monitors, workspaces and brightness (ddcutil on the desktop).
-- Wi-Fi after boot, eduroam at DTU, AirPods with LibrePods.
+- Wi-Fi after boot, eduroam at DTU, AirPods in the bar and on SBC-XQ.
 - Printing and scanning on the Epson ET-5800.
 - Desktop: Windows boots from the menu and its anti-cheat games run.

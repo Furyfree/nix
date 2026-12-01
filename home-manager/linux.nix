@@ -1,12 +1,29 @@
 # Home Manager for every Linux machine, NixOS and Ubuntu: the Noctalia
 # desktop's settings, GTK and Qt, the removable-drive mounter, VS Code's Linux
-# paths. The compositor's half comes from its own module.
-{ config, lib, ... }:
+# paths, AirPods through pods. The compositor's half comes from its own module.
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 let
   inherit (config.lib.workstation) link script;
 in
 {
+  imports = [ inputs.pods.homeManagerModules.default ];
+
+  services.pods = {
+    enable = true;
+    # Built with the Rust that pods' rust-toolchain.toml asks for, until
+    # nixpkgs' default catches up.
+    package = pkgs.callPackage "${inputs.pods}/packaging/nix/package.nix" {
+      inherit (pkgs.rustPackages_1_100) rustPlatform;
+    };
+  };
+
   # The default apps, gh opening the browser in its own systemd unit, and VS
   # Code, which saves its settings itself. Where NixOS and Ubuntu name an app
   # differently, mimeapps.list names both, and the first one installed opens:
@@ -18,6 +35,8 @@ in
   '';
 
   xdg = {
+    # Noctalia loads plugins from here before its own sources.
+    dataFile."noctalia/plugins/pods".source = inputs.noctalia-pods;
     desktopEntries = {
       # Replaces the package's entry, which opens in the system's terminal;
       # launch tui opens it in its own Ghostty window, which window rules
@@ -56,6 +75,25 @@ in
         "gtk-3.0/settings.ini".source = link "gtk/gtk-3.0/settings.ini";
         "gtk-4.0/settings.ini".source = link "gtk/gtk-4.0/settings.ini";
         "Code/User/keybindings.json".source = link "vscode/keybindings.json";
+        # Noctalia's plugin shows the AirPods, so pods' own tray icon stays off;
+        # machines without Bluetooth skip the daemon.
+        "systemd/user/podsd.service.d/override.conf".text = ''
+          [Unit]
+          ConditionPathExistsGlob=/sys/class/bluetooth/hci*
+
+          [Service]
+          Environment=PODS_TRAY=0
+        '';
+        # Apple headphones play SBC-XQ, which has a higher bitrate than AAC.
+        # WirePlumber keeps a profile picked by hand over this.
+        "wireplumber/wireplumber.conf.d/51-airpods-sbc-xq.conf".text = ''
+          device.profile.priority.rules = [
+            {
+              matches = [ { device.vendor.id = "bluetooth:004c" } ]
+              actions = { update-props = { priorities = [ "a2dp-sink-sbc_xq", "a2dp-sink" ] } }
+            }
+          ]
+        '';
         # File manager sidebar; bookmarks need absolute paths.
         "gtk-3.0/bookmarks".text =
           lib.concatMapStringsSep "\n"
