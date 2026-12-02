@@ -252,6 +252,7 @@ panel_placement = "floating"
 [plugin_settings."hypermist/pods"]
 panel_open_near_click = true
 panel_placement = "floating"
+panel_position = "auto"
 
 [plugin_settings."noctalia/notes"]
 panel_position = "top_right"
