@@ -211,8 +211,7 @@ action = "lock"
 timeout = 360
 locked_timeout = 60
 action = "screen_off"
-# Off until Hyprland stops crashing when the monitors turn off: Furyfree/nix#6.
-enabled = false
+enabled = true
 
 [idle.behavior.hibernate]
 timeout = 7200
@@ -231,7 +230,6 @@ enabled = [
     "hypermist/pods",
     "umedbazarov/crashes",
     "tphilippot/git_companion",
-    "profidev/hypr-screen-mirror",
     "kenn/keybind-cheatsheet",
     "rylos/tailnet",
     "aristides/udiskie",

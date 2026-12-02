@@ -5,11 +5,11 @@ _:
   homebrew = {
     casks = [
       # Window management, launcher and menu bar
-      "thaw@beta" # Thaw 3: the only version for macOS 27
+      "thaw@beta"
       "vorssaint"
       "tinycast"
-      "itsycal" # 0.27 or later on 27
-      "codexbar" # menu bar icon issue on 27: CodexBar#4506
+      "itsycal"
+      "codexbar"
 
       # Terminal, editors and development
       "ghostty"

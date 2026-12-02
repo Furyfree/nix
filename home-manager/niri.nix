@@ -52,13 +52,11 @@ in
         })
       // {
         # Noctalia reads this after config.toml. Its lists replace the earlier
-        # ones, so they are config.toml's without the Hyprland-only plugins, this
-        # machine's noctaliaPluginsOff and Hyprland's colour template; a change
+        # ones, so the plugin list is config.toml's without this machine's
+        # noctaliaPluginsOff, and the colour templates drop Hyprland's; a change
         # there reaches Niri at the next switch.
         "noctalia/niri.toml".source = (pkgs.formats.toml { }).generate "noctalia-niri.toml" {
-          plugins.enabled = lib.subtractLists (
-            [ "profidev/hypr-screen-mirror" ] ++ config.workstation.noctaliaPluginsOff
-          ) noctalia.plugins.enabled;
+          plugins.enabled = lib.subtractLists config.workstation.noctaliaPluginsOff noctalia.plugins.enabled;
           # Each workspace on the bar's monitor as a box of its windows' app
           # icons, in place of the plain numbers; clicking an icon brings that
           # window into view, even one scrolled off screen.
@@ -79,8 +77,6 @@ in
           // lib.optionalAttrs (config.workstation.noctaliaTemplates != { }) {
             user = config.workstation.noctaliaTemplates;
           };
-          # Off in config.toml for Hyprland's crash (#6), which Niri does not have.
-          idle.behavior.screen-off.enabled = true;
         };
       }
       // lib.optionalAttrs (builtins.pathExists ../configs/${host}) {

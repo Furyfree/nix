@@ -45,11 +45,14 @@ let
             source = link name;
           })
         // {
-          # Noctalia reads this after config.toml. Its list replaces the earlier
-          # one, so it is config.toml's without Niri's colour template; a change
-          # there reaches Hyprland at the next rebuild. The screen mirror runs
-          # only here, so its setting lives here too.
+          # Noctalia reads this after config.toml. Its lists replace the earlier
+          # ones, so the plugin list is config.toml's plus the screen mirror,
+          # and the colour templates drop Niri's. A change there reaches
+          # Hyprland at the next rebuild.
           "noctalia/hyprland.toml".source = (pkgs.formats.toml { }).generate "noctalia-hyprland.toml" {
+            plugins.enabled = noctalia.plugins.enabled ++ [ "profidev/hypr-screen-mirror" ];
+            # Off: Hyprland crashes when the monitors turn off (Furyfree/nix#6).
+            idle.behavior.screen-off.enabled = false;
             theme.templates.builtin_ids = lib.remove "niri" noctalia.theme.templates.builtin_ids;
             plugin_settings."profidev/hypr-screen-mirror".panel_position = "auto";
           };
