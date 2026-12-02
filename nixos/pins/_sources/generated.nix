@@ -8,34 +8,34 @@
 {
   agent-workspace-linux = {
     pname = "agent-workspace-linux";
-    version = "0.6.4";
+    version = "0.6.6";
     src = fetchurl {
-      url = "https://github.com/agent-sh/agent-workspace-linux/releases/download/v0.6.4/agent-workspace-linux-x86_64-unknown-linux-gnu";
-      sha256 = "sha256-2RklPmNUC1fG59VmzXRoBUOYH995BS8Ak2fsPiZ9uBs=";
+      url = "https://github.com/agent-sh/agent-workspace-linux/releases/download/v0.6.6/agent-workspace-linux-x86_64-unknown-linux-gnu";
+      sha256 = "sha256-lfcgFomTs8DI1PlSXi5cuDORP7MNPbmt2EA+mCyK1ik=";
     };
   };
   claude-desktop = {
     pname = "claude-desktop";
-    version = "6.28899.6";
+    version = "18.19841.1";
     src = fetchurl {
-      url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_6.28899.6_amd64.deb";
-      sha256 = "sha256-fjgWAdhlcBSWQ9Uum4nCZXWrEvp4iqQf/dTMpbBjjPg=";
+      url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_18.19841.1_amd64.deb";
+      sha256 = "sha256-4oakiXFUuHA/8/+Cy6CaQM+eyKgJcGSwahXOqfTiSVk=";
     };
   };
   computer-use-linux = {
     pname = "computer-use-linux";
-    version = "0.7.66";
+    version = "0.7.67";
     src = fetchurl {
-      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.66/computer-use-linux-x86_64-unknown-linux-gnu";
-      sha256 = "sha256-HK6YOawwIQ4w36Cej9V5iGHWEl9uIjVwE76G3qP60cw=";
+      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.67/computer-use-linux-x86_64-unknown-linux-gnu";
+      sha256 = "sha256-8gFL7sc5DnrRQLUM2lTPxVbToFe5PH75T5P9GyQY2qQ=";
     };
   };
   computer-use-linux-indicator = {
     pname = "computer-use-linux-indicator";
-    version = "0.7.66";
+    version = "0.7.67";
     src = fetchurl {
-      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.66/computer-use-linux-indicator-x86_64-unknown-linux-gnu";
-      sha256 = "sha256-zbJV+yUVAuuulmcXKWQyZP7H4iOMUSyTH1EKd/8prfo=";
+      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.67/computer-use-linux-indicator-x86_64-unknown-linux-gnu";
+      sha256 = "sha256-HI7/gwAf3l6tOmS4QDhbhO62pCDvnkI6he3LbxrNAYQ=";
     };
   };
   dockur-windows = {
@@ -68,6 +68,17 @@
     src = fetchurl {
       url = "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-linux-x86_64.tar.gz";
       sha256 = "sha256-Q4Ou9noHzDcK0lCm7WABUgXT5sRj+vP/Sw9nuBeMz8g=";
+    };
+  };
+  pods = {
+    pname = "pods";
+    version = "v1.0.2";
+    src = fetchFromGitHub {
+      owner = "superultrainc";
+      repo = "pods";
+      rev = "v1.0.2";
+      fetchSubmodules = false;
+      sha256 = "sha256-XMIOerVq8tZfFpib9CV9IBeo9pDez+IbEu94SWvrvRw=";
     };
   };
   soundcraft = {

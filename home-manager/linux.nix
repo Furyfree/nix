@@ -11,15 +11,28 @@
 
 let
   inherit (config.lib.workstation) link script;
+  # imports load before this module's pkgs exists. The fetchers come from
+  # nixpkgs itself; the package below is still built with pkgs.
+  inherit
+    (import ../nixos/pins/_sources/generated.nix {
+      inherit (inputs.nixpkgs.legacyPackages.x86_64-linux)
+        fetchgit
+        fetchurl
+        fetchFromGitHub
+        dockerTools
+        ;
+    })
+    pods
+    ;
 in
 {
-  imports = [ inputs.pods.homeManagerModules.default ];
+  imports = [ "${pods.src}/packaging/nix/home-manager.nix" ];
 
   services.pods = {
     enable = true;
     # Built with the Rust that pods' rust-toolchain.toml asks for, until
     # nixpkgs' default catches up.
-    package = pkgs.callPackage "${inputs.pods}/packaging/nix/package.nix" {
+    package = pkgs.callPackage "${pods.src}/packaging/nix/package.nix" {
       inherit (pkgs.rustPackages_1_100) rustPlatform;
     };
   };

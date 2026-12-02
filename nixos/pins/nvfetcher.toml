@@ -45,6 +45,12 @@ src.github = "storytold/photocraft"
 src.prefix = "v"
 fetch.url = "https://github.com/storytold/photocraft/releases/download/v$ver/photocraft-$ver-linux-x86_64.tar.gz"
 
+# AirPods daemon. nupdate follows the newest release. The version keeps its
+# leading v, because fetch.github uses that string as the git tag.
+[pods]
+src.github = "superultrainc/pods"
+fetch.github = "superultrainc/pods"
+
 # The Windows VM's Dockur image, by its release tag; bin/windows-vm.nix uses
 # the version only, and Docker pulls the image at the VM's next start.
 [dockur-windows]

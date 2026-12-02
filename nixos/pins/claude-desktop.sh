@@ -12,9 +12,11 @@ temporary=$(mktemp -d)
 trap 'rm -rf -- "$temporary"' EXIT
 export GNUPGHOME=$temporary
 
-curl -fsSL "$repo/dists/stable/InRelease" -o "$temporary/InRelease"
+# Detached signature. The repository does not publish a combined InRelease.
+curl -fsSL "$repo/dists/stable/Release" -o "$temporary/Release"
+curl -fsSL "$repo/dists/stable/Release.gpg" -o "$temporary/Release.gpg"
 gpg --quiet --dearmor --output "$temporary/key.gpg" "$key"
-gpgv --quiet --keyring "$temporary/key.gpg" --output "$temporary/Release" "$temporary/InRelease"
+gpgv --quiet --keyring "$temporary/key.gpg" "$temporary/Release.gpg" "$temporary/Release"
 
 # The Packages index must match the SHA256 that the signed Release lists.
 curl -fsSL "$repo/dists/stable/main/binary-amd64/Packages" -o "$temporary/Packages"
