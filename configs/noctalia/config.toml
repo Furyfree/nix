@@ -92,7 +92,7 @@ hide_when_empty = false
 
 [widget.ai-usage]
 type = "felipeartur/ai-usagebar:bar"
-provider_limit = 2
+vendor = "anthropic"
 show_name = true
 
 [widget.tailnet]
