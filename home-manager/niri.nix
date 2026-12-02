@@ -33,6 +33,7 @@ in
 
   config = {
     home.file.".local/bin/follow-mini-player".source = script "follow-mini-player";
+    home.file.".local/bin/close-overview-on-launch".source = script "close-overview-on-launch";
 
     # Files, not the folder: Noctalia writes noctalia.kdl beside them.
     xdg.configFile =
@@ -77,6 +78,11 @@ in
           // lib.optionalAttrs (config.workstation.noctaliaTemplates != { }) {
             user = config.workstation.noctaliaTemplates;
           };
+          # A blurred copy of the wallpaper behind the overview's workspaces;
+          # configs/niri/conf.d/window-rules.kdl puts it there.
+          backdrop.enabled = true;
+          # Starting an app from the launcher leaves the overview.
+          shell.niri_overview_close_on_launch_enabled = true;
         };
       }
       // lib.optionalAttrs (builtins.pathExists ../configs/${host}) {

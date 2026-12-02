@@ -14,6 +14,7 @@ community_ids = [
     "claude-code",
     "codex",
     "opencode",
+    "pi-agent",
     "libreoffice",
     "obsidian",
     "vscode",

@@ -119,3 +119,9 @@ layer-rule {
         blur true
     }
 }
+
+// Noctalia's blurred wallpaper behind the overview, on in home-manager/niri.nix.
+layer-rule {
+    match namespace=r#"^noctalia-backdrop$"#
+    place-within-backdrop true
+}

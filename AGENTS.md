@@ -89,7 +89,8 @@ GitHub issues, and a workaround links its issue.
   repo: when a repo setting seems ignored, look there first.
 - `bin/`: our own scripts, linked into `~/.local/bin`: `nix-workstation` (the
   `n*` aliases), `pull-projects`, `launch`, `fingerprint`, `agent-brave`,
-  `follow-mini-player` for Niri, `big-screen-first` for Niri on Ubuntu, and
+  `follow-mini-player` and `close-overview-on-launch` for Niri,
+  `big-screen-first` for Niri on Ubuntu, and
   `windows-vm`, which `windows-vm.nix` builds for NixOS and Ubuntu.
 - `justfile`: the local gates; its longer recipes run scripts in `scripts/`.
 

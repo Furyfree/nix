@@ -32,3 +32,8 @@ env_vars = [
   "XDG_RUNTIME_DIR",
   "XDG_STATE_HOME",
 ]
+
+# The colours for code and diffs, which Noctalia's codex template writes from
+# the wallpaper.
+[tui]
+theme = "noctalia"

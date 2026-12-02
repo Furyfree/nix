@@ -1,0 +1,23 @@
+#!/bin/sh
+# Noctalia closes Niri's overview only for apps started from its launcher.
+# Close it too when any new window opens, such as one a shortcut starts. Focus
+# changes open no window, so moving around the overview keeps it open.
+niri msg -j event-stream |
+  jq --unbuffered -nr '
+    foreach inputs as $event ({windows: {}, open: false};
+      .close = false
+      | if $event.WindowsChanged then
+          .windows = ($event.WindowsChanged.windows | map({key: "\(.id)", value: true}) | from_entries)
+        elif $event.WindowOpenedOrChanged then
+          "\($event.WindowOpenedOrChanged.window.id)" as $id
+          | .close = (.open and (.windows[$id] | not))
+          | .windows[$id] = true
+        elif $event.WindowClosed then
+          del(.windows["\($event.WindowClosed.id)"])
+        elif $event.OverviewOpenedOrClosed then
+          .open = $event.OverviewOpenedOrClosed.is_open
+        else . end;
+      select(.close) | "close")' |
+  while read -r _; do
+    niri msg action close-overview
+  done

@@ -19,6 +19,8 @@
   environment.systemPackages = with pkgs; [
     mangohud
     heroic
+    # Epic's own launcher, which Fortnite needs once #143 lands.
+    epic-games-launcher
     protonplus
     # Brings its own Java runtimes.
     prismlauncher
@@ -28,6 +30,7 @@
   ];
 
   nixpkgs.config.allowUnfreePackages = [
+    "epic-games-launcher"
     "steam"
     "steam-unwrapped"
     "wowup-cf"
