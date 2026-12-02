@@ -3,8 +3,7 @@
 My public, personal workstation configuration, to install and update my own
 machines quickly: NixOS on the desktop and laptop and in WSL, Windows on the
 desktop and in a VM, Home Manager on the Ubuntu work laptop, and nix-darwin on
-the family Mac and, until the Ubuntu laptop replaces it, the work Mac. Only I
-use it, and machines are set up fresh: it is not for other people's PCs and
+the family Mac. Only I use it, and machines are set up fresh: it is not for other people's PCs and
 carries over no old data. GitHub issues hold the open work.
 
 ## What must not break
@@ -20,9 +19,8 @@ carries over no old data. GitHub issues hold the open work.
   Use safe examples in documentation and tests.
 - "Work" may name the work machines and their SSH key set, never the employer,
   its apps, VPN, servers or Git identity.
-- Macs: never remove apps (Homebrew cleanup stays off), never turn off
-  FileVault, SIP, Gatekeeper or the firewall, and leave what IT manages off the
-  work Mac.
+- Mac: never remove apps (Homebrew cleanup stays off), and never turn off
+  FileVault, SIP, Gatekeeper or the firewall.
 - Ubuntu: IT owns the kernel and its own agents; never touch them.
 - Windows: never uninstall apps, never turn off Secure Boot, TPM, Defender, the
   firewall, UAC or Windows Update, and keep BitLocker recovery keys out of
@@ -71,11 +69,11 @@ GitHub issues, and a workaround links its issue.
 - `nixos/`, `darwin/`, `ubuntu/`, `windows/`: one folder per system, with its
   own `AGENTS.md` for its map and checks and a README for its setup. Each keeps
   its machine data in an ignored `local/`; NixOS one per host.
-- `home-manager/`: the Home Manager code systems share. NixOS, the Macs and
+- `home-manager/`: the Home Manager code systems share. NixOS, the Mac and
   Ubuntu take the terminal and app configs in `common.nix`, the SSH key sets
   in `ssh.nix` and the live-link helpers `config.lib.workstation.link` and
   `script`. NixOS and Ubuntu take the Noctalia desktop in `linux.nix` and Niri
-  in `niri.nix`; NixOS and the personal Mac add the agents' browser in
+  in `niri.nix`; NixOS and the Mac add the agents' browser in
   `agent-browser.nix`. `cli-tools.nix` is the Nix CLI list, which the Mac's
   brews mirror. Mise reads `configs/mise/config.toml` and one file per setup
   from `configs/mise/conf.d/`.

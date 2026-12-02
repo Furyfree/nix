@@ -1,6 +1,5 @@
-# Shared nix-darwin settings for every Mac. The ignored local/user.nix sets
-# system.primaryUser and imports this Mac's profile, personal.nix or work.nix:
-#   { imports = [ ../personal.nix ]; system.primaryUser = "alice"; }
+# nix-darwin settings for the Mac. The ignored local/user.nix sets
+# system.primaryUser (README.md).
 {
   config,
   lib,

@@ -6,7 +6,7 @@ the terminal, the app configs and an app list, and the rest is a checklist.
 | Machine | Setup |
 |---|---|
 | NixOS desktop and laptop | [nixos/README.md](nixos/README.md) |
-| Macs, through nix-darwin | [darwin/README.md](darwin/README.md) |
+| Family Mac, through nix-darwin | [darwin/README.md](darwin/README.md) |
 | Ubuntu work laptop | [ubuntu/README.md](ubuntu/README.md) |
 | Windows desktop and VM | [windows/README.md](windows/README.md) |
 

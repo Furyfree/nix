@@ -1,4 +1,4 @@
-# Apps, fonts and command-line tools from Homebrew on every Mac.
+# Apps, fonts and command-line tools from Homebrew on the Mac.
 _:
 
 {
@@ -9,6 +9,7 @@ _:
       "vorssaint"
       "tinycast"
       "itsycal" # 0.27 or later on 27
+      "codexbar" # menu bar icon issue on 27: CodexBar#4506
 
       # Terminal, editors and development
       "ghostty"
@@ -20,20 +21,42 @@ _:
       # AI
       "chatgpt" # never --zap: it deletes ~/.codex
       "claude"
+      # Mise installs these elsewhere; Homebrew gives them to every account
+      # here.
+      "claude-code"
+      "codex"
 
       # Browser and notes
       "brave-origin"
       "obsidian"
 
+      # Office
+      "microsoft-word"
+      "microsoft-excel"
+      "microsoft-powerpoint"
+      # The Office casks leave it out, so nothing else patches Office.
+      "microsoft-auto-update"
+
       # Communication and media
       "signal"
+      "discord"
       "spotify"
       "iina"
       "obs" # 33.0 or later; 32.x crashes on 27.2
+      "photocraft"
+      "filmcraft"
+      "soundcraft"
+      "effectcraft"
 
-      # Security
+      # Games; uncomment to add them back.
+      # "steam"
+      # "prismlauncher"
+      # "battle-net" # Rosetta; run the staged installer yourself
+
+      # Security and network
       "1password"
       "1password-cli"
+      "tailscale-app"
 
       "font-jetbrains-mono-nerd-font" # Ghostty's font
       "font-inter" # Zed's interface font, as on Linux
@@ -75,6 +98,7 @@ _:
       "nmap"
       "gitleaks"
       "ffmpeg"
+      "mise"
       # python3 for scripts such as ai-workflow's install.py; macOS's own is too
       # old.
       "python"

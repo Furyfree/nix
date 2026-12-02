@@ -85,9 +85,8 @@
             );
           };
 
-      # Every Apple silicon Mac runs one nix-darwin host. Like the NixOS hosts, it
-      # builds only once its ignored local/user.nix names the account and this
-      # Mac's profile.
+      # The family Mac runs the nix-darwin host. Like the NixOS hosts, it builds
+      # only once its ignored local/user.nix names the account.
       macUser = ./darwin/local/user.nix;
 
       # The Ubuntu work laptop runs Home Manager on its own; it builds once its

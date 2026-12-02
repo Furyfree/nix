@@ -49,7 +49,7 @@ let
     );
 
   # Vorssaint's modules: these on, and off the ones Tinycast, Thaw or Homebrew
-  # already cover. Modules in neither list stay as each Mac has them.
+  # already cover. Modules in neither list stay as Vorssaint has them.
   vorssaintOn = [
     "brightness"
     "finderCutPaste"
@@ -88,14 +88,26 @@ let
     "windowMaximizer"
   ];
   features = names: value: lib.genAttrs (map (name: "featureAvailable.${name}") names) (_: value);
+
+  # The providers CodexBar turns on.
+  codexbarProviders = [
+    "claude"
+    "codex"
+    "grok"
+    "openrouter"
+  ];
 in
 {
-  imports = [ ../home-manager/common.nix ];
+  imports = [
+    ../home-manager/common.nix
+    ../home-manager/agent-browser.nix
+  ];
 
-  # Mac-only files: the macOS parts of the shared Ghostty and Git configs, and
-  # the Mac apps' own settings.
+  # Mac-only files: the macOS parts of the shared Ghostty and Git configs, the
+  # Mac's Mise tools and the Mac apps' own settings.
   xdg.configFile = {
     "ghostty/macos".source = link "macos/ghostty";
+    "mise/conf.d/mac.toml".source = link "mise/conf.d/mac.toml";
     "fastfetch/config.jsonc".source = lib.mkForce fastfetchConfig;
     # Apps started from the Dock or Finder do not get the shell's PATH, so Git
     # names 1Password's signer by its full path.
@@ -141,8 +153,8 @@ in
     # ~/Applications and needs no App Management check.
     copyApps.enable = false;
 
-    # App settings every Mac shares, written on each switch; restart the apps to
-    # load them. Their other settings stay each Mac's own.
+    # App settings, written on each switch; restart the apps to load them.
+    # Their other settings stay the apps' own.
     defaults = {
       # Vorssaint's modules and shortcuts.
       "com.vorssaint.utils" =
@@ -167,7 +179,7 @@ in
           windowMaximizeEnabled = false;
 
           launchAtLoginWanted = true;
-          # Lid-closed mode needs a sudoers rule, which the Macs go without.
+          # Lid-closed mode needs a sudoers rule, which the Mac goes without.
           clamshellPreferred = false;
 
           # Shortcuts as "modifiers:key code": ⇧⌘3, ⇧⌘4 and ⇧⌘5 as in macOS, which
@@ -204,6 +216,31 @@ in
         ShowWeeks = true;
         ShowEventDays = 7;
       };
+
+      # CodexBar's display and refresh choices; account ids and usage state stay
+      # out.
+      "com.steipete.codexbar" = {
+        launchAtLogin = true;
+        refreshFrequency = "adaptive";
+        refreshAllProvidersOnMenuOpen = true;
+        backgroundWorkLowPowerModePreference = "automatic";
+        terminalApp = "ghostty";
+        menuBarColorByProvider = true;
+        menuBarColorPace = true;
+        menuBarHighContrastOnInactiveDisplays = true;
+        menuBarShowsBrandIconWithPercent = true;
+        menuBarHidesCritters = false;
+        highlightMenuCardsOnHover = false;
+        paceVisible = false;
+        quotaWarningMarkersVisible = false;
+        showOptionalCreditsAndExtraUsage = false;
+        usageBarsShowUsed = true;
+        stayAwakeEnabled = true;
+        tokenCostUsageEnabled = false;
+        openAIWebAccessEnabled = false;
+        agentSessionsRemoteEnabled = false;
+        mergedOverviewAllAccounts = false;
+      };
     };
   };
 
@@ -211,6 +248,27 @@ in
     # Homebrew has no nixd, which Zed and Neovim use for Nix files.
     packages = [ pkgs.nixd ];
     stateVersion = "26.11";
+
+    # CodexBar's config.json also holds keys and token accounts, so it is never
+    # linked: each switch only turns codexbarProviders on. Other providers stay
+    # as CodexBar has them; restart CodexBar to load the change.
+    activation.codexbarProviders =
+      let
+        yq = lib.getExe pkgs.yq-go;
+        wanted = ".providers[] | select(${
+          lib.concatMapStringsSep " or " (id: ".id == \"${id}\"") codexbarProviders
+        })";
+      in
+      lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        config=${config.xdg.configHome}/codexbar/config.json
+        if [[ -s $config ]] && ! ${yq} -p json -e '[${wanted} | .enabled] | all' "$config" >/dev/null 2>&1; then
+          if updated=$(${yq} -p json -o json '(${wanted} | .enabled) = true' "$config"); then
+            [[ -v DRY_RUN ]] || printf '%s\n' "$updated" >"$config"
+          else
+            warnEcho "Skipping $config: Yq cannot read it."
+          fi
+        fi
+      '';
 
     file = {
       # The shared SSH config uses the Linux socket path.

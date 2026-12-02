@@ -15,7 +15,7 @@ in
       "work"
     ];
     default = "personal";
-    description = "SSH key set for this machine; darwin/work.nix and ubuntu/home.nix set work.";
+    description = "SSH key set for this machine; ubuntu/home.nix sets work.";
   };
 
   config = {

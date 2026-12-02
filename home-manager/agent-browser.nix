@@ -1,4 +1,4 @@
-# The agents' browser, on personal machines only (NixOS and the personal Mac):
+# The agents' browser, on personal machines only (NixOS and the Mac):
 # agent-browser from Mise, driving Brave through bin/agent-brave. Its profile
 # keeps passed bot checks and sign-ins, so it is the agents' own, never signed
 # into work accounts.

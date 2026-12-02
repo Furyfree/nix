@@ -1,5 +1,5 @@
-# The personal Mac; darwin/personal.nix links this file. Homebrew installs
-# Claude Code and Codex there, for every account.
+# The Mac; darwin/home.nix links this file. Homebrew installs Claude Code and
+# Codex there, for every account.
 [tools]
 # Runs the npm tool below.
 node = "lts"

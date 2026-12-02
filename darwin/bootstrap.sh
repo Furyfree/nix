@@ -34,7 +34,6 @@ check() {
   printf 'SIP:         %s\n' "$(csrutil status)"
   printf 'Gatekeeper:  %s\n' "$(spctl --status 2>&1)"
   printf 'Firewall:    %s\n' "$(/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate)"
-  printf 'Management:  %s\n' "$(profiles status -type enrollment 2>&1 | paste -sd ' ' -)"
 
   # nix-darwin runs Homebrew as this account.
   if [[ -e /opt/homebrew ]]; then
@@ -80,15 +79,9 @@ clone() {
 }
 
 write_user() {
-  local profile='' profiles='^(personal|work)$'
   [[ ! -e $user_file ]] || return 0
-  # Answers come from the terminal, since curl feeds this script on stdin.
-  until [[ $profile =~ $profiles ]]; do
-    read -rp 'Which Mac is this: personal or work? ' profile </dev/tty
-  done
   mkdir -p "${user_file%/*}"
-  printf '{\n  imports = [ ../%s.nix ];\n  system.primaryUser = "%s";\n}\n' \
-    "$profile" "$(id -un)" >"$user_file"
+  printf '{ system.primaryUser = "%s"; }\n' "$(id -un)" >"$user_file"
   say "Wrote $user_file"
 }
 

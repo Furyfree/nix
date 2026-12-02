@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Evaluate each Mac profile, Ubuntu and NixOS in WSL from a temporary checkout
+# Evaluate the Mac, Ubuntu and NixOS in WSL from a temporary checkout
 # with a placeholder user; none has an output here without its ignored
 # local/user.nix.
 set -euo pipefail
@@ -15,13 +15,10 @@ git ls-files -z --cached --others --exclude-standard |
         fi
     done
 mkdir -p "$temporary/darwin/local"
-for profile in personal work; do
-    printf '{ imports = [ ../%s.nix ]; system.primaryUser = "alice"; }\n' "$profile" \
-        >"$temporary/darwin/local/user.nix"
-    drv=$(nix --extra-experimental-features 'nix-command flakes' eval --no-write-lock-file --raw \
-        "path:$temporary#darwinConfigurations.macos.system.drvPath")
-    printf 'macos (%s): %s\n' "$profile" "$drv"
-done
+printf '{ system.primaryUser = "alice"; }\n' >"$temporary/darwin/local/user.nix"
+drv=$(nix --extra-experimental-features 'nix-command flakes' eval --no-write-lock-file --raw \
+    "path:$temporary#darwinConfigurations.macos.system.drvPath")
+printf 'macos: %s\n' "$drv"
 mkdir -p "$temporary/ubuntu/local"
 printf '{ home.username = "alice"; home.homeDirectory = "/home/alice"; }\n' \
     >"$temporary/ubuntu/local/user.nix"

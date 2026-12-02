@@ -55,7 +55,7 @@ format:
 eval:
     scripts/eval.sh
 
-# Evaluate the Macs, Ubuntu and NixOS in WSL with a placeholder user
+# Evaluate the Mac, Ubuntu and NixOS in WSL with a placeholder user
 eval-local:
     scripts/eval-local.sh
 

@@ -1,5 +1,5 @@
-# macOS settings for my account, matching Linux where it has an equivalent.
-# Each switch writes them; most take effect then, the rest after a logout.
+# macOS settings, matching Linux where it has an equivalent. Each switch
+# writes them; most take effect then, the rest after a logout.
 { lib, ... }:
 
 let
@@ -7,6 +7,13 @@ let
   f19 = builtins.fromJSON ''""'';
 in
 {
+  # macOS ships with its firewall off. Stealth mode leaves pings and probes of
+  # closed ports unanswered.
+  networking.applicationFirewall = {
+    enable = true;
+    enableStealthMode = true;
+  };
+
   system.defaults = {
     finder = {
       AppleShowAllFiles = true;

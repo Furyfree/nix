@@ -1,5 +1,5 @@
 <!-- The Office Deployment Tool settings winget's Microsoft.Office installs with
-     (vm.psd1): Word, Excel and PowerPoint only, as on the personal Mac. -->
+     (vm.psd1): Word, Excel and PowerPoint only, as on the Mac. -->
 <Configuration>
   <Add OfficeClientEdition="64" Channel="Current">
     <Product ID="O365ProPlusRetail">

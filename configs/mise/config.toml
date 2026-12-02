@@ -1,5 +1,5 @@
 # Mise's settings for every machine. Each machine also reads one file of
-# tools from conf.d/: nixos.toml, wsl.toml, work.toml, mac.toml or
+# tools from conf.d/: nixos.toml, wsl.toml, ubuntu.toml, mac.toml or
 # windows.toml.
 [settings]
 # Nix, Homebrew or winget installs and updates Mise; Mise installs the

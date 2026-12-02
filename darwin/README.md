@@ -1,10 +1,10 @@
 # macOS
 
-Every Mac uses the nix-darwin host `macos`. Its ignored `darwin/local/user.nix`
-names the account and imports the Mac's profile, `personal.nix` or `work.nix`:
+The family Mac uses the nix-darwin host `macos`. Its ignored
+`darwin/local/user.nix` names the account:
 
 ```nix
-{ imports = [ ../personal.nix ]; system.primaryUser = "alice"; }
+{ system.primaryUser = "alice"; }
 ```
 
 ## Set up a Mac
@@ -22,8 +22,8 @@ stops if that backup already exists.
      https://raw.githubusercontent.com/Furyfree/nix/main/darwin/bootstrap.sh | bash
    ```
 
-   It installs what the Mac needs, asks which Mac this is and switches. It
-   saves the settings it changes to
+   It installs what the Mac needs and switches. It saves the settings it
+   changes to
    `~/.local/state/nix-workstation/macos-before/`; restore one with
    `defaults import DOMAIN FILE`. After an error, run it again; it carries on.
    To try a branch before it is merged:
@@ -40,8 +40,6 @@ stops if that backup already exists.
    development shell is Linux-only.
 
 ## By hand
-
-Every Mac:
 
 - Battery: System Settings → Battery, ⓘ beside Charging: charge limit 80 %,
   Optimized Battery Charging off.
@@ -64,11 +62,7 @@ Every Mac:
   settings. Choose the calendars Itsycal shows and enable its launch at login.
 - JetBrains Toolbox autostart off, Spotify's login item off, Brave Origin as
   the default browser, and Finder's sidebar favourites.
-
-Personal Mac: Discord's sign-in, Screen Recording and keyboard access for
-push-to-talk; Tailscale's network extension, VPN configuration and sign-in.
-CodexBar: quit and reopen after a switch; its Keychain prompts, OpenRouter
-key and launch at login are configured by hand.
-
-Work Mac: work apps from your own notes, the work Git identity in
-`~/.config/git/local`, and the work accounts.
+- Discord's sign-in, Screen Recording and keyboard access for push-to-talk.
+- Tailscale's network extension, VPN configuration and sign-in.
+- CodexBar: quit and reopen after a switch; its Keychain prompts, OpenRouter
+  key and launch at login are configured by hand.

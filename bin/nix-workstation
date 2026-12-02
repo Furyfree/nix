@@ -303,7 +303,7 @@ restore_desktop() {
 # nh shows the changes and asks; it runs the activation through sudo.
 cmd_switch_darwin() {
   [[ -e $repo/darwin/local/user.nix ]] ||
-    die 'darwin/local/user.nix is missing; it names the account and profile'
+    die 'darwin/local/user.nix is missing; it names the account'
   nh darwin switch --ask --hostname macos
 }
 
@@ -377,7 +377,7 @@ build() {
   fi
   if $darwin; then
     [[ -e $repo/darwin/local/user.nix ]] ||
-      die 'darwin/local/user.nix is missing; it names the account and profile'
+      die 'darwin/local/user.nix is missing; it names the account'
     # just check needs Hyprland, Niri and the Linux dev shell; macOS only
     # evaluates.
     nix flake check --no-build "$NH_FLAKE"
