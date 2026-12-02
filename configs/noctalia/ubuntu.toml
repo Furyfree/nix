@@ -5,11 +5,6 @@
 [idle.behavior.hibernate]
 action = "lock_and_suspend"
 
-# The lock screen takes a finger enrolled with bin/fingerprint beside the
-# password.
-[lockscreen]
-fingerprint = true
-
 # The laptop panel is 1536x960 logical at scale 1.25, where config.toml's
 # eDP-1 layout is the NixOS laptop's 1920x1080; the same layout, centered.
 [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]

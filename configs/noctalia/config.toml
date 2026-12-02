@@ -2,17 +2,13 @@
 [theme]
 source = "wallpaper"
 wallpaper_scheme = "soft"
-builtin = "Noctalia"
-community_palette = "Oxocarbon"
 mode = "dark"
-shell_mode = "follow"
-pure_black_dark = false
+# ANSI red, green and yellow stay recognisable instead of following the wallpaper.
+terminal_colors = "standard"
 
 [theme.templates]
-enable_builtin_templates = true
-enable_community_templates = true
 # Ghostty uses the user template below instead of its config-rewriting builtin.
-# nixos/hyprland.nix and nixos/niri.nix each drop the other compositor's.
+# nixos/hyprland.nix and home-manager/niri.nix each drop the other compositor's.
 builtin_ids = ["btop", "gtk3", "gtk4", "hyprland", "kcolorscheme", "niri", "qt"]
 community_ids = [
     "claude-code",
@@ -36,7 +32,6 @@ community_ids = [
 
 # Generate colors and reload without rewriting the linked Ghostty preferences.
 [theme.templates.user.ghostty]
-enabled = true
 input_path = "templates/ghostty/ghostty"
 output_path = "$XDG_CONFIG_HOME/ghostty/themes/noctalia"
 post_hook = "bash '{{ config_dir }}/templates/ghostty/reload.sh'"
@@ -44,23 +39,52 @@ post_hook = "bash '{{ config_dir }}/templates/ghostty/reload.sh'"
 # Strata ignores GTK themes; it reloads this file live once "Noctalia" is
 # picked in Settings → Appearance.
 [theme.templates.user.strata]
-enabled = true
 input_path = "templates/strata.toml"
 output_path = "$XDG_CONFIG_HOME/strata/themes/noctalia.toml"
 
 [wallpaper]
 directory = "~/Pictures/Wallpapers"
 
+# Every machine shares these lanes; niri.toml swaps start for Niri's taskbar.
 [bar.default]
 start = ["workspaces"]
-center = ["clock", "date", "weather", "timer", "notifications"]
-end = ["ai-usage", "tailnet", "recorder", "airpods", "battery", "drives", "tray", "volume", "network", "control-center"]
+center = ["mic", "caffeine", "group:time", "weather", "timer", "notifications"]
+end = ["ai-usage", "recorder", "group:alerts", "battery", "tray", "group:system"]
 background_opacity = 0.80
 widget_spacing = 10
 font_family = "JetBrainsMono Nerd Font Propo"
 
+# Scrolling on the bar's empty space switches that monitor's workspace.
+[bar.default.dead_zone.actions]
+scroll_up = "workspace-switch prev"
+scroll_down = "workspace-switch next"
+
+# Dimmer text on the OLED against burn-in. The match is a whole word of the
+# monitor's name, as the lock screen's is: "MPG322" would not match.
+[bar.default.monitor.oled]
+match = "MPG322UX"
+color = "on_surface_variant"
+
+# A pill hides when none of its widgets show. No pill sets foreground, which
+# would undo the OLED's dimmer text.
+[[bar.default.capsule_group]]
+id = "time"
+members = ["clock", "date"]
+
+# Shows only while AirPods are connected or a USB drive is plugged in.
+[[bar.default.capsule_group]]
+id = "alerts"
+members = ["airpods", "drives"]
+
+# Status at a glance; the Control Center at the end holds the rest, and volume,
+# Bluetooth and network open it on their own tab.
+[[bar.default.capsule_group]]
+id = "system"
+members = ["tailnet", "volume", "bluetooth", "network", "control-center"]
+
 [widget.clock]
 format = "{:%H:%M:%S}"
+tooltip_format = "{:%A %-d %B %Y, week %V}"
 
 [widget.workspaces]
 label_source = "name"
@@ -93,6 +117,7 @@ show_battery_percent = true
 
 [widget.drives]
 type = "aristides/udiskie:status"
+hide_when_empty = true
 
 [widget.tray]
 detached_panel = true
@@ -101,6 +126,13 @@ drawer = true
 [widget.volume]
 show_label = false
 
+# The microphone shows only while an app uses it, red while muted.
+[widget.mic]
+type = "volume"
+device = "input"
+show_label = false
+hide_when_inactive = true
+
 [widget.bluetooth]
 hide_when_adapter_off = true
 
@@ -108,6 +140,8 @@ hide_when_adapter_off = true
 show_label = false
 
 [shell]
+# The picture home-manager/linux.nix links.
+avatar_path = "~/.config/noctalia/assets/profile-picture.jpg"
 button_borders = false
 card_borders = false
 clipboard_auto_paste = "off"
@@ -124,56 +158,39 @@ auto_sync = true
 
 [shell.screenshot]
 directory = "~/Pictures/Screenshots"
-save_to_file = true
 
 [[shell.session.actions]]
 action = "lock"
-countdown_seconds = 0
-enabled = true
 shortcut = "l"
-variant = "default"
 
 [[shell.session.actions]]
 action = "logout"
 countdown_seconds = 5
-enabled = true
 shortcut = "x"
-variant = "default"
 
 [[shell.session.actions]]
 action = "lock_and_suspend"
-countdown_seconds = 0
-enabled = true
 shortcut = "s"
-variant = "default"
 
 [[shell.session.actions]]
 action = "reboot"
 countdown_seconds = 5
-enabled = true
 shortcut = "r"
-variant = "default"
 
 [[shell.session.actions]]
 action = "shutdown"
 countdown_seconds = 5
-enabled = true
 shortcut = "p"
 variant = "destructive"
 
 [shell.launcher]
 auto_paste = "off"
 categories = false
-default_view = "all"
 layout = "simple"
-search_position = "top"
 
 [shell.panel]
 control_center_placement = "floating"
-open_near_click_clipboard = true
 open_near_click_control_center = true
-open_near_click_launcher = true
-open_near_click_wallpaper = true
 polkit_position = "auto"
 session_placement = "floating"
 session_position = "center"
@@ -189,7 +206,6 @@ pre_action_fade_seconds = 5.0
 [idle.behavior.lock]
 timeout = 300
 action = "lock"
-enabled = true
 
 [idle.behavior.screen-off]
 timeout = 360
@@ -202,7 +218,6 @@ enabled = false
 timeout = 7200
 action = "command"
 command = "systemctl hibernate"
-enabled = true
 
 # lid-guard is a laptop toggle; without a lid it has nothing to guard.
 [plugins]
@@ -223,28 +238,15 @@ enabled = [
     "8bury/lid-guard",
 ]
 
-# The built-in sources are listed so adding one keeps them.
-[[plugins.source]]
-name = "official"
-kind = "git"
-location = "https://github.com/noctalia-dev/official-plugins"
-
-[[plugins.source]]
-name = "community"
-kind = "git"
-location = "https://github.com/noctalia-dev/community-plugins"
-
 [plugin_settings."umedbazarov/crashes"]
 terminal_cmd = "ghostty --class=com.mitchellh.ghostty.presentation -e"
 agent_cmd = "claude"
 agent_order = "claude, codex, grok, opencode"
-panel_open_near_click = true
 
 [plugin_settings."aristides/udiskie"]
 manager_open_near_click = true
 
 [plugin_settings."felipeartur/ai-usagebar"]
-panel_open_near_click = true
 panel_placement = "floating"
 
 [plugin_settings."hypermist/pods"]
@@ -257,18 +259,13 @@ panel_position = "top_right"
 [plugin_settings."noctalia/timer"]
 panel_placement = "floating"
 
-[plugin_settings."profidev/hypr-screen-mirror"]
-panel_open_near_click = true
-panel_position = "auto"
-
 [plugin_settings."rylos/tailnet"]
 panel_placement = "floating"
 
 [plugin_settings."tphilippot/git_companion"]
 main_placement = "floating"
-
-[plugin_settings."noctalia/screen_recorder"]
-directory = "~/Videos/Recordings"
+# Its panel opens only by key; gh every 5 minutes instead of every minute.
+refresh_interval = 300
 
 [plugin_settings."kenn/keybind-cheatsheet"]
 hyprland_lua_config = "~/.config/hypr/conf.d/keybinds.lua"
@@ -279,12 +276,14 @@ hyprland_parser = "lua"
 enable_ddcutil = true
 sync_all_monitors = true
 
+# Tab names beside the icons.
+[control_center]
+sidebar = "full"
+
 [control_center.calendar]
 show_week_numbers = true
 
-[[control_center.shortcuts]]
-type = "bluetooth"
-
+# Bluetooth and the microphone are on the bar.
 [[control_center.shortcuts]]
 type = "caffeine"
 
@@ -297,39 +296,30 @@ type = "notification"
 [[control_center.shortcuts]]
 type = "power_profile"
 
-[[control_center.shortcuts]]
-type = "mic_mute"
-
 [location]
 auto_locate = true
 
 [nightlight]
 enabled = true
 
-[dock]
-background_opacity = 0.80
-active_opacity = 1.0
-inactive_opacity = 0.98
-
+# Toasts and OSD open once, on the monitor with focus, not on every screen.
 [notification]
 background_opacity = 0.80
+follow_focused_output = true
 
 [osd]
 background_opacity = 0.80
+follow_focused_output = true
 position = "bottom_center"
-position_vertical = "bottom_right"
 
 [lockscreen]
 # Avoid preserving a captured desktop mid-animation during sleep.
 transition = []
-blurred_desktop = false
-wallpaper = ""
 blur_intensity = 0.35
 tint_intensity = 0.2
 
 [lockscreen_widgets]
 enabled = true
-schema_version = 2
 widget_order = [
     "lockscreen-login-box@HDMI-A-1",
     "lockscreen-login-box@XL2720Z",
@@ -354,8 +344,6 @@ widget_order = [
 ]
 
 [lockscreen_widgets.grid]
-cell_size = 16
-major_interval = 4
 visible = false
 
 # Noctalia gives each connected monitor its own login box. `output` is a
@@ -376,24 +364,17 @@ box_width = 400.0
 box_height = 70.0
 placement_width = 1920.0
 placement_height = 1080.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
 layout = "compact"
-background_color = "surface_container"
 background_opacity = 0.0
-background_radius = 12.0
 input_opacity = 0.55
 input_radius = 12.0
 center_password_text = true
-show_caps_lock = true
 show_keyboard_layout = false
 show_login_button = false
 show_password_reveal = false
-show_media = false
-show_session_buttons = false
 show_unlock_hint = false
-show_weather = false
 
 [lockscreen_widgets.widget."lockscreen-login-box@XL2720Z"]
 type = "login_box"
@@ -404,24 +385,17 @@ box_width = 400.0
 box_height = 70.0
 placement_width = 1920.0
 placement_height = 1080.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."lockscreen-login-box@XL2720Z".settings]
 layout = "compact"
-background_color = "surface_container"
 background_opacity = 0.0
-background_radius = 12.0
 input_opacity = 0.55
 input_radius = 12.0
 center_password_text = true
-show_caps_lock = true
 show_keyboard_layout = false
 show_login_button = false
 show_password_reveal = false
-show_media = false
-show_session_buttons = false
 show_unlock_hint = false
-show_weather = false
 
 [lockscreen_widgets.widget."lockscreen-login-box@MPG322UX"]
 type = "login_box"
@@ -432,24 +406,17 @@ box_width = 400.0
 box_height = 70.0
 placement_width = 3072.0
 placement_height = 1728.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."lockscreen-login-box@MPG322UX".settings]
 layout = "compact"
-background_color = "surface_container"
 background_opacity = 0.0
-background_radius = 12.0
 input_opacity = 0.55
 input_radius = 12.0
 center_password_text = true
-show_caps_lock = true
 show_keyboard_layout = false
 show_login_button = false
 show_password_reveal = false
-show_media = false
-show_session_buttons = false
 show_unlock_hint = false
-show_weather = false
 
 [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
 type = "login_box"
@@ -460,24 +427,17 @@ box_width = 400.0
 box_height = 70.0
 placement_width = 1920.0
 placement_height = 1080.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
 layout = "compact"
-background_color = "surface_container"
 background_opacity = 0.0
-background_radius = 12.0
 input_opacity = 0.55
 input_radius = 12.0
 center_password_text = true
-show_caps_lock = true
 show_keyboard_layout = false
 show_login_button = false
 show_password_reveal = false
-show_media = false
-show_session_buttons = false
 show_unlock_hint = false
-show_weather = false
 
 [lockscreen_widgets.widget."lockscreen-login-box@P3222QE"]
 type = "login_box"
@@ -488,24 +448,17 @@ box_width = 400.0
 box_height = 70.0
 placement_width = 3072.0
 placement_height = 1728.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."lockscreen-login-box@P3222QE".settings]
 layout = "compact"
-background_color = "surface_container"
 background_opacity = 0.0
-background_radius = 12.0
 input_opacity = 0.55
 input_radius = 12.0
 center_password_text = true
-show_caps_lock = true
 show_keyboard_layout = false
 show_login_button = false
 show_password_reveal = false
-show_media = false
-show_session_buttons = false
 show_unlock_hint = false
-show_weather = false
 
 # Date, clock and avatar on every monitor; a widget without an output shows
 # on one monitor only. The avatar stays clear of the Caps Lock notice, which
@@ -520,17 +473,11 @@ box_width = 440.0
 box_height = 38.0
 placement_width = 1920.0
 placement_height = 1080.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-date@HDMI-A-1".settings]
-clock_style = "digital"
 format = "{:%A, %d %B}"
-font_family = "Inter"
 color = "#F5F5F7"
 background = false
-background_padding = 0.0
-center_text = true
-shadow = true
 
 [lockscreen_widgets.widget."minimal-clock@HDMI-A-1"]
 type = "clock"
@@ -541,17 +488,10 @@ box_width = 460.0
 box_height = 140.0
 placement_width = 1920.0
 placement_height = 1080.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-clock@HDMI-A-1".settings]
-clock_style = "digital"
-format = "{:%H:%M}"
-font_family = "Inter"
 color = "#F5F5F7"
 background = false
-background_padding = 0.0
-center_text = true
-shadow = true
 
 [lockscreen_widgets.widget."minimal-avatar@HDMI-A-1"]
 type = "sticker"
@@ -562,13 +502,10 @@ box_width = 72.0
 box_height = 72.0
 placement_width = 1920.0
 placement_height = 1080.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-avatar@HDMI-A-1".settings]
 image_path = ".config/noctalia/assets/profile-picture-circle.svg"
-opacity = 1.0
 background = false
-background_padding = 0.0
 
 [lockscreen_widgets.widget."minimal-date@XL2720Z"]
 type = "clock"
@@ -579,17 +516,11 @@ box_width = 440.0
 box_height = 38.0
 placement_width = 1920.0
 placement_height = 1080.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-date@XL2720Z".settings]
-clock_style = "digital"
 format = "{:%A, %d %B}"
-font_family = "Inter"
 color = "#F5F5F7"
 background = false
-background_padding = 0.0
-center_text = true
-shadow = true
 
 [lockscreen_widgets.widget."minimal-clock@XL2720Z"]
 type = "clock"
@@ -600,17 +531,10 @@ box_width = 460.0
 box_height = 140.0
 placement_width = 1920.0
 placement_height = 1080.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-clock@XL2720Z".settings]
-clock_style = "digital"
-format = "{:%H:%M}"
-font_family = "Inter"
 color = "#F5F5F7"
 background = false
-background_padding = 0.0
-center_text = true
-shadow = true
 
 [lockscreen_widgets.widget."minimal-avatar@XL2720Z"]
 type = "sticker"
@@ -621,13 +545,10 @@ box_width = 72.0
 box_height = 72.0
 placement_width = 1920.0
 placement_height = 1080.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-avatar@XL2720Z".settings]
 image_path = ".config/noctalia/assets/profile-picture-circle.svg"
-opacity = 1.0
 background = false
-background_padding = 0.0
 
 [lockscreen_widgets.widget."minimal-date@MPG322UX"]
 type = "clock"
@@ -638,17 +559,11 @@ box_width = 440.0
 box_height = 38.0
 placement_width = 3072.0
 placement_height = 1728.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-date@MPG322UX".settings]
-clock_style = "digital"
 format = "{:%A, %d %B}"
-font_family = "Inter"
 color = "#F5F5F7"
 background = false
-background_padding = 0.0
-center_text = true
-shadow = true
 
 [lockscreen_widgets.widget."minimal-clock@MPG322UX"]
 type = "clock"
@@ -659,17 +574,10 @@ box_width = 460.0
 box_height = 140.0
 placement_width = 3072.0
 placement_height = 1728.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-clock@MPG322UX".settings]
-clock_style = "digital"
-format = "{:%H:%M}"
-font_family = "Inter"
 color = "#F5F5F7"
 background = false
-background_padding = 0.0
-center_text = true
-shadow = true
 
 [lockscreen_widgets.widget."minimal-avatar@MPG322UX"]
 type = "sticker"
@@ -680,13 +588,10 @@ box_width = 72.0
 box_height = 72.0
 placement_width = 3072.0
 placement_height = 1728.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-avatar@MPG322UX".settings]
 image_path = ".config/noctalia/assets/profile-picture-circle.svg"
-opacity = 1.0
 background = false
-background_padding = 0.0
 
 [lockscreen_widgets.widget."minimal-date@eDP-1"]
 type = "clock"
@@ -697,17 +602,11 @@ box_width = 440.0
 box_height = 38.0
 placement_width = 1920.0
 placement_height = 1080.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-date@eDP-1".settings]
-clock_style = "digital"
 format = "{:%A, %d %B}"
-font_family = "Inter"
 color = "#F5F5F7"
 background = false
-background_padding = 0.0
-center_text = true
-shadow = true
 
 [lockscreen_widgets.widget."minimal-clock@eDP-1"]
 type = "clock"
@@ -718,17 +617,10 @@ box_width = 460.0
 box_height = 140.0
 placement_width = 1920.0
 placement_height = 1080.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-clock@eDP-1".settings]
-clock_style = "digital"
-format = "{:%H:%M}"
-font_family = "Inter"
 color = "#F5F5F7"
 background = false
-background_padding = 0.0
-center_text = true
-shadow = true
 
 [lockscreen_widgets.widget."minimal-avatar@eDP-1"]
 type = "sticker"
@@ -739,13 +631,10 @@ box_width = 72.0
 box_height = 72.0
 placement_width = 1920.0
 placement_height = 1080.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-avatar@eDP-1".settings]
 image_path = ".config/noctalia/assets/profile-picture-circle.svg"
-opacity = 1.0
 background = false
-background_padding = 0.0
 
 [lockscreen_widgets.widget."minimal-date@P3222QE"]
 type = "clock"
@@ -756,17 +645,11 @@ box_width = 440.0
 box_height = 38.0
 placement_width = 3072.0
 placement_height = 1728.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-date@P3222QE".settings]
-clock_style = "digital"
 format = "{:%A, %d %B}"
-font_family = "Inter"
 color = "#F5F5F7"
 background = false
-background_padding = 0.0
-center_text = true
-shadow = true
 
 [lockscreen_widgets.widget."minimal-clock@P3222QE"]
 type = "clock"
@@ -777,17 +660,10 @@ box_width = 460.0
 box_height = 140.0
 placement_width = 3072.0
 placement_height = 1728.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-clock@P3222QE".settings]
-clock_style = "digital"
-format = "{:%H:%M}"
-font_family = "Inter"
 color = "#F5F5F7"
 background = false
-background_padding = 0.0
-center_text = true
-shadow = true
 
 [lockscreen_widgets.widget."minimal-avatar@P3222QE"]
 type = "sticker"
@@ -798,10 +674,7 @@ box_width = 72.0
 box_height = 72.0
 placement_width = 3072.0
 placement_height = 1728.0
-rotation = 0.0
 
 [lockscreen_widgets.widget."minimal-avatar@P3222QE".settings]
 image_path = ".config/noctalia/assets/profile-picture-circle.svg"
-opacity = 1.0
 background = false
-background_padding = 0.0

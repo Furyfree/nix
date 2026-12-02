@@ -47,9 +47,11 @@ let
         // {
           # Noctalia reads this after config.toml. Its list replaces the earlier
           # one, so it is config.toml's without Niri's colour template; a change
-          # there reaches Hyprland at the next rebuild.
+          # there reaches Hyprland at the next rebuild. The screen mirror runs
+          # only here, so its setting lives here too.
           "noctalia/hyprland.toml".source = (pkgs.formats.toml { }).generate "noctalia-hyprland.toml" {
             theme.templates.builtin_ids = lib.remove "niri" noctalia.theme.templates.builtin_ids;
+            plugin_settings."profidev/hypr-screen-mirror".panel_position = "auto";
           };
         }
         // lib.optionalAttrs (builtins.pathExists ../configs/${host}) {
