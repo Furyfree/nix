@@ -35,8 +35,12 @@ on its own disk and joins the boot menu at the first `nswitch`.
       -protectors -get C:` in an admin terminal in Windows shows it), and
       BitLocker is paused again if Windows has restarted three times since
       step 2 of [Before you start](#before-you-start).
-   2. In the firmware settings, clear the Secure Boot keys, not the TPM
-      (Setup Mode); on MSI boards, set Secure Boot Mode to Custom first.
+   2. In the firmware settings, clear the Secure Boot keys, not the TPM, so
+      the firmware is in Setup Mode. On MSI boards, first set Secure Boot Mode
+      to Custom and Key Management's Provision Factory Default keys to
+      Disabled, and save with F10: otherwise the firmware puts its keys back
+      at the next restart. Clearing the keys takes effect at once, so F10
+      then has nothing to save; the Secure Boot page shows System Mode Setup.
    3. In NixOS, run `sudo sbctl enroll-keys -m -f`. `-m` and `-f` keep
       Microsoft's and the firmware's own keys, so Windows and the graphics
       card's firmware still start. Anything else Microsoft signed starts too:
@@ -50,11 +54,16 @@ on its own disk and joins the boot menu at the first `nswitch`.
       Execution Policy's Option ROM, Removable Media and Fixed Media to Deny
       Execute, or Secure Boot Preset to Maximum Security. If the screen stays
       black afterwards, the graphics card's firmware was refused; reset the
-      CMOS to get back in.
+      CMOS to get back in. Clearing the keys also emptied dbx, the list of
+      revoked boot programs, and sbctl leaves it empty: in Key Management,
+      pick Forbidden Signatures (dbx), Set New Var, and load the factory
+      default.
    6. HP laptop: confirm the code that disables Sure Start Secure Boot Keys
       Protection, which otherwise restores HP's keys; HP then turns Secure
       Boot on by itself.
-   7. Turn Secure Boot on. `sbctl status` shows Setup Mode disabled and
+   7. Turn Secure Boot on. MSI firmware can freeze on Save Changes and
+      Reboot here; save with Save Changes, then leave with Discard Changes
+      and Exit. `sbctl status` shows Setup Mode disabled and
       Secure Boot enabled, and the installer USB stick no longer starts.
       `sbctl verify` lists the kernels as not signed; `secure-boot.nix` says
       why. In Windows, `msinfo32` shows Secure Boot State On.
