@@ -1,3 +1,5 @@
+-- Spare desktop: changes ported from Niri pass --verify-config but aren't tried in a session; check them before switching back.
+
 -- Load the Hyprland configuration modules from conf.d.
 
 -- Login sets the session environment: nixos/desktop.nix and nixos/hyprland.nix.

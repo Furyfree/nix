@@ -56,8 +56,10 @@ into its nearest topic.
 
 Hyprland and Niri share one desktop. Change and check the running one
 (`$XDG_CURRENT_DESKTOP`) first, then ask whether to port the change to the
-other. Port it when the other has a direct equivalent; when it needs testing
-there, open an issue titled after that compositor.
+other. Port it when the other has a direct equivalent. Hyprland is the spare:
+a port passes `just check-hyprland` and is not tried in a session, so it does
+not get its own issue. The comment at the top of `configs/hypr/hyprland.lua`
+is the record.
 
 Each fact lives once: in config or code where it can, with docs pointing to it.
 Docs and comments state no current versions or status; open work lives in

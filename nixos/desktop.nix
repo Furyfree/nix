@@ -32,7 +32,7 @@ in
       "hyprland"
       "niri"
     ];
-    default = "hyprland";
+    default = "niri";
     description = "Compositor this machine runs under Noctalia; nixos/<desktop>.nix sets it up.";
   };
 
