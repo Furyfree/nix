@@ -214,6 +214,17 @@ mark_windows() {
   fi
 }
 
+# nh os build links ./result in the folder it runs from; link into a
+# temporary folder instead. The build stays in the Nix store until the next
+# garbage collection, so the boot and test steps after it reuse it.
+os_build() {
+  local dir rc=0
+  dir=$(mktemp -d)
+  nh os build --out-link "$dir/result" "$@" || rc=$?
+  rm -rf -- "$dir"
+  return "$rc"
+}
+
 # A failed or declined build leaves no snapshots behind. With "boot", the build
 # only becomes the boot default; LABEL starts the snapshot description.
 booted=false
@@ -224,7 +235,7 @@ cmd_switch() {
     return
   fi
   mark_windows
-  nh os build
+  os_build
   if [[ $mode == boot ]]; then
     read -rp 'Boot into it next time? [y/N] ' answer
   else
@@ -385,9 +396,9 @@ build() {
   else
     (cd -- "$repo" && nix develop path:. -c just check)
     if $wsl; then
-      nh os build --hostname wsl
+      os_build --hostname wsl
     else
-      nh os build
+      os_build
     fi
   fi
 }
