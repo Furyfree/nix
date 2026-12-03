@@ -130,5 +130,5 @@
     "diagnostics": false,
     "metrics": false
   },
-  "redact_private_values": true
+  "redact_private_values": false
 }
