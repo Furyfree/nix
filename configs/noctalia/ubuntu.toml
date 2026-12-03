@@ -5,6 +5,10 @@
 [idle.behavior.hibernate]
 action = "lock_and_suspend"
 
+# The bed toggles that step, so the center lane is config.toml's without stay.
+[bar.default]
+center = ["mic", "caffeine", "group:time", "weather", "timer", "notifications"]
+
 # The laptop panel is 1536x960 logical at scale 1.25, where config.toml's
 # eDP-1 layout is the NixOS laptop's 1920x1080; the same layout, centered.
 [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]

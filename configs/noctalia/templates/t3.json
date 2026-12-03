@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "name": "Noctalia",
+  "appearance": "dark",
+  "canvas": "{{colors.surface.dark.hex}}",
+  "accent": "{{colors.primary.dark.hex}}",
+  "colors": {
+    "canvas": "{{colors.surface.dark.hex}}",
+    "text": "{{colors.on_surface.dark.hex}}",
+    "mutedForeground": "{{colors.on_surface_variant.dark.hex}}",
+    "border": "{{colors.outline_variant.dark.hex}}",
+    "accent": "{{colors.primary.dark.hex}}",
+    "surface": "{{colors.surface_container.dark.hex}}",
+    "sidebar": "{{colors.surface_container.dark.hex}}",
+    "sidebarForeground": "{{colors.on_surface.dark.hex}}",
+    "error": "{{colors.error.dark.hex}}",
+    "terminalBackground": "{{colors.surface.dark.hex}}",
+    "terminalForeground": "{{colors.on_surface.dark.hex}}",
+    "terminalCursor": "{{colors.primary.dark.hex}}",
+    "codeBackground": "{{colors.surface_container.dark.hex}}",
+    "codeForeground": "{{colors.on_surface.dark.hex}}",
+    "messageSurface": "{{colors.surface_container.dark.hex}}",
+    "messageForeground": "{{colors.on_surface.dark.hex}}"
+  },
+  "variants": {
+    "light": {
+      "canvas": "{{colors.surface.light.hex}}",
+      "text": "{{colors.on_surface.light.hex}}",
+      "mutedForeground": "{{colors.on_surface_variant.light.hex}}",
+      "border": "{{colors.outline_variant.light.hex}}",
+      "accent": "{{colors.primary.light.hex}}",
+      "surface": "{{colors.surface_container.light.hex}}",
+      "sidebar": "{{colors.surface_container.light.hex}}",
+      "sidebarForeground": "{{colors.on_surface.light.hex}}",
+      "error": "{{colors.error.light.hex}}",
+      "terminalBackground": "{{colors.surface.light.hex}}",
+      "terminalForeground": "{{colors.on_surface.light.hex}}",
+      "terminalCursor": "{{colors.primary.light.hex}}",
+      "codeBackground": "{{colors.surface_container.light.hex}}",
+      "codeForeground": "{{colors.on_surface.light.hex}}",
+      "messageSurface": "{{colors.surface_container.light.hex}}",
+      "messageForeground": "{{colors.on_surface.light.hex}}"
+    }
+  }
+}

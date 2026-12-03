@@ -74,9 +74,11 @@ in
         [
           "zsh/conf.d/noctalia.zsh"
           "noctalia/config.toml"
+          "noctalia/stay.sh"
           "noctalia/vscode.toml"
           "noctalia/templates/vscode-output-path.sh"
           "noctalia/templates/strata.toml"
+          "noctalia/templates/t3.json"
           "noctalia/assets/profile-picture.jpg"
           "noctalia/assets/profile-picture-circle.svg"
           "udiskie/config.yml"

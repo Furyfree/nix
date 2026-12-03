@@ -1,7 +1,7 @@
 # GUI overrides take precedence. Colors, credentials and downloaded state stay local.
 [theme]
 source = "wallpaper"
-wallpaper_scheme = "soft"
+wallpaper_scheme = "faithful"
 mode = "dark"
 # ANSI red, green and yellow stay recognisable instead of following the wallpaper.
 terminal_colors = "standard"
@@ -43,13 +43,20 @@ post_hook = "bash '{{ config_dir }}/templates/ghostty/reload.sh'"
 input_path = "templates/strata.toml"
 output_path = "$XDG_CONFIG_HOME/strata/themes/noctalia.toml"
 
+# T3 watches this file. The light half is there so Color scheme System can
+# follow the desktop. T3 fills the remaining dark colors from the surface
+# and the primary.
+[theme.templates.user.t3code]
+input_path = "templates/t3.json"
+output_path = "~/.t3/userdata/themes/noctalia.json"
+
 [wallpaper]
 directory = "~/Pictures/Wallpapers"
 
 # Every machine shares these lanes; niri.toml swaps start for Niri's taskbar.
 [bar.default]
 start = ["workspaces"]
-center = ["mic", "caffeine", "group:time", "weather", "timer", "notifications"]
+center = ["mic", "caffeine", "stay", "group:time", "weather", "timer", "notifications"]
 end = ["ai-usage", "recorder", "group:alerts", "battery", "tray", "group:system"]
 background_opacity = 0.80
 widget_spacing = 10
@@ -108,6 +115,16 @@ hide_when_no_unread = true
 
 [widget.weather]
 show_condition = false
+
+# Stops the 2 hour idle step. The screen still locks and turns off.
+# The cup beside it is the one that keeps the screen on.
+[widget.stay]
+type = "custom_button"
+glyph = "bed"
+tooltip = "Hibernates after 2 hours"
+
+[widget.stay.actions]
+left = "exec ~/.config/noctalia/stay.sh"
 
 [widget.recorder]
 type = "noctalia/screen_recorder:recorder"
@@ -283,10 +300,7 @@ sidebar = "full"
 [control_center.calendar]
 show_week_numbers = true
 
-# Bluetooth and the microphone are on the bar.
-[[control_center.shortcuts]]
-type = "caffeine"
-
+# Bluetooth, the microphone, the cup and the 2 hour sleep button are on the bar.
 [[control_center.shortcuts]]
 type = "nightlight"
 
