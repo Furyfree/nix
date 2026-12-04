@@ -47,6 +47,7 @@ in
             "zsh/conf.d/aliases.zsh"
             "zsh/conf.d/atuin.zsh"
             "zsh/conf.d/completion.zsh"
+            "zsh/conf.d/direnv.zsh"
             "zsh/conf.d/env.zsh"
             "zsh/conf.d/functions.zsh"
             "zsh/conf.d/fzf.zsh"
@@ -74,6 +75,15 @@ in
           "nvim".source = link "nvim";
           "starship.toml".source = link "starship/starship.toml";
         };
+    };
+
+    # Editors such as Zed load a project's Nix dev shell through direnv, and
+    # nix-direnv caches it and keeps it safe from garbage collection.
+    programs.direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+      # Say that a dev shell loads, without listing every variable it changes.
+      config.global.hide_env_diff = true;
     };
 
     # Zed rewrites its settings for model choices; merge the repo values into

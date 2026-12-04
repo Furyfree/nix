@@ -6,3 +6,19 @@ error_symbol = '[➜](bold red)'
 
 [package]
 disabled = true
+
+# The built-in module asks rustup for its default toolchain, so in a Nix dev
+# shell it shows rustup's Rust instead of the one the shell runs.
+[rust]
+disabled = true
+
+# The rustc on PATH. RUSTUP_AUTO_INSTALL=0 stops rustup from downloading a
+# toolchain just to answer the prompt.
+[custom.rust]
+detect_files = ["Cargo.toml"]
+detect_extensions = ["rs"]
+command = "RUSTUP_AUTO_INSTALL=0 rustc --version | cut -d' ' -f2"
+shell = ["sh"]
+symbol = "🦀 "
+style = "bold red"
+format = "via [$symbol(v$output )]($style)"
