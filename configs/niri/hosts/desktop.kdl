@@ -71,4 +71,11 @@ binds {
 // 120 Hz needs no DSC. Flicker that stays at 120 Hz is not this bug.
 debug {
     disable-direct-scanout
+    // Brings a window to the front when its tray icon is clicked (checked with
+    // Loft and 1Password on 2026-12-04).
+    // Noctalia's tray sends no activation token, so niri ignores the focus
+    // request an app makes after a tray click. This honors it, but any app that
+    // asks can then take focus:
+    // https://github.com/YaLTeR/niri/wiki/Configuration:-Debug-Options
+    honor-xdg-activation-with-invalid-serial
 }
