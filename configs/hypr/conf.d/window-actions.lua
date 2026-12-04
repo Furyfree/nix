@@ -7,9 +7,9 @@ local function tiled_window(name)
     if layout and layout.name == name then return window, layout end
 end
 
-function actions.column_width()
+function actions.column_width(step)
     local window, layout = tiled_window("scrolling")
-    if window and layout.column then hl.dispatch(hl.dsp.layout("colresize +conf")) end
+    if window and layout.column then hl.dispatch(hl.dsp.layout("colresize " .. step)) end
 end
 
 function actions.center_column()

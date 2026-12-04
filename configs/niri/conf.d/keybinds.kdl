@@ -46,6 +46,9 @@ binds {
 
     // 3. Column size and fullscreen
     Mod+R hotkey-overlay-title="Cycle column width" { switch-preset-column-width; }
+    Mod+Shift+R hotkey-overlay-title="Cycle column width backwards" { switch-preset-column-width-back; }
+    // Undo a mouse resize: half width, automatic height
+    Mod+Ctrl+R hotkey-overlay-title="Reset window size" { spawn-sh "niri msg action set-column-width 50% && niri msg action reset-window-height"; }
     Mod+C hotkey-overlay-title="Center column" { center-column; }
     Mod+F hotkey-overlay-title="Half/full column width" { maximize-column; }
     Mod+Ctrl+F hotkey-overlay-title="Widen column into free space" { expand-column-to-available-width; }

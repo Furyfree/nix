@@ -170,8 +170,12 @@ hl.bind(
     assert(package.loaded["./conf.d/workspace-layouts.lua"]).toggle,
     { description = "Toggle workspace layout: Dwindle / Scrolling" }
 )
-hl.bind(mainMod .. " + R", window_actions.column_width,
+hl.bind(mainMod .. " + R", function() window_actions.column_width("+conf") end,
     { description = "Scrolling: cycle column width" })
+hl.bind(mainMod .. " + SHIFT + R", function() window_actions.column_width("-conf") end,
+    { description = "Scrolling: cycle column width backwards" })
+hl.bind(mainMod .. " + CTRL + R", function() window_actions.column_width("0.5") end,
+    { description = "Scrolling: reset column width" })
 hl.bind(mainMod .. " + C", window_actions.center_column,
     { description = "Scrolling: center column" })
 hl.bind(mainMod .. " + J", window_actions.split,
