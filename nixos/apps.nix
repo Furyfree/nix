@@ -7,6 +7,15 @@ let
   # "Show in folder". File dialogs stay GTK's, since Strata's chooser handles
   # local files only (strata#176).
   strata = inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  # Luciole is tried next to Strata: https://github.com/Furyfree/nix/issues/146.
+  # Its FileManager1 service is dropped: dbus-broker finds it through
+  # /run/current-system/sw/share before Strata's, so Luciole would take over
+  # "Show in folder".
+  luciole = inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+    postInstall = (old.postInstall or "") + ''
+      rm $out/share/dbus-1/services/dev.noctalia.luciole.FileManager1.service
+    '';
+  });
   # Chrome-based apps list their contents for computer-use-linux only with this
   # flag. Signal and Fastmail stay without, so other programs cannot read them.
   accessible = pkg: pkg.override { commandLineArgs = "--force-renderer-accessibility"; };
@@ -46,6 +55,7 @@ in
 
   environment.systemPackages = with pkgs; [
     strata
+    luciole
     loupe
     gnome-calculator
     celluloid

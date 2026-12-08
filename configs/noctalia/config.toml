@@ -9,7 +9,7 @@ terminal_colors = "standard"
 [theme.templates]
 # Ghostty uses the user template below instead of its config-rewriting builtin.
 # nixos/hyprland.nix and home-manager/niri.nix each drop the other compositor's.
-builtin_ids = ["btop", "gtk3", "gtk4", "hyprland", "kcolorscheme", "niri", "qt"]
+builtin_ids = ["btop", "gtk3", "gtk4", "hyprland", "kcolorscheme", "luciole", "niri", "qt"]
 community_ids = [
     "claude-code",
     "codex",
