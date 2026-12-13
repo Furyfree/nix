@@ -99,6 +99,9 @@ _:
       "gitleaks"
       "ffmpeg"
       "mise"
+      # T3 Code runs Node over SSH to show the iPhone simulator on the desktop;
+      # SSH commands do not find Mise's.
+      "node"
       # python3 for scripts such as ai-workflow's install.py; macOS's own is too
       # old.
       "python"

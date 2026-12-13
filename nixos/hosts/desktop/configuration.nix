@@ -43,7 +43,8 @@
     # btop finds the driver's GPU library only when built with CUDA support.
     overlays = [ (_: prev: { btop = prev.btop.override { cudaSupport = true; }; }) ];
     config = {
-      # The driver, and the CUDA parts btop and llama.cpp build on.
+      # The driver, the CUDA parts btop and llama.cpp build on, and the Android
+      # SDK below.
       allowUnfreePackages = [
         "nvidia-x11"
         "cccl"
@@ -54,9 +55,44 @@
         "libcublas"
         "libnvvm"
         "cuda_nvml_dev"
+        "android-sdk-cmdline-tools"
+        "android-sdk-emulator"
+        "android-sdk-platform-tools"
+        "android-sdk-platforms"
+        "android-sdk-system-image-37.0-google_apis-x86_64"
+        # nixpkgs checks each of them under its short name too.
+        "cmdline-tools"
+        "emulator"
+        "platform-tools"
+        "platforms"
+        "system-image-37.0-google_apis-x86_64"
       ];
+      # Google's licence for the Android SDK.
+      android_sdk.accept_license = true;
     };
   };
+
+  # A virtual Android phone for T3 Code's Devices panel, with the SDK where
+  # T3 Code looks for it. The phone itself is made once with avdmanager.
+  home-manager.sharedModules = [
+    {
+      home.file."Android/Sdk".source =
+        let
+          sdk = pkgs.androidenv.composeAndroidPackages {
+            platformVersions = [ "37.0" ];
+            includeEmulator = true;
+            includeSystemImages = true;
+            systemImageTypes = [ "google_apis" ];
+            abiVersions = [ "x86_64" ];
+            # Only for building apps, which a project's dev shell does.
+            toolsVersion = null;
+            buildToolsVersions = [ ];
+            includeCmake = false;
+          };
+        in
+        "${sdk.androidsdk}/libexec/android-sdk";
+    }
+  ];
 
   # The NixOS CUDA team's cache has llama.cpp and btop built with CUDA for
   # nixpkgs' default GPU list; setting cudaCapabilities misses it and builds
