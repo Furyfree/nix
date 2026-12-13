@@ -89,8 +89,15 @@
             buildToolsVersions = [ ];
             includeCmake = false;
           };
+          # T3 Code looks for avdmanager under latest; nixpkgs names that folder
+          # after its version.
+          withLatest = pkgs.symlinkJoin {
+            name = "androidsdk-latest";
+            paths = [ sdk.androidsdk ];
+            postBuild = "cd $out/libexec/android-sdk/cmdline-tools && ln -s * latest";
+          };
         in
-        "${sdk.androidsdk}/libexec/android-sdk";
+        "${withLatest}/libexec/android-sdk";
     }
   ];
 
