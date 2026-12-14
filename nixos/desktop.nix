@@ -23,6 +23,15 @@ let
     else
       printf '%s\n' 'Noctalia: logind display session unavailable; using the existing session lookup.' >&2
     fi
+    # A login's first start clears the bed button's saved choice
+    # (configs/noctalia/stay.sh), so hibernate is on again. A restart in the same
+    # session, such as after a crash, keeps it.
+    settings=''${XDG_STATE_HOME:-$HOME/.local/state}/noctalia/settings.toml
+    marker=$XDG_RUNTIME_DIR/noctalia-session-$session_id
+    if [[ -f $settings && ! -e $marker ]]; then
+      ${lib.getExe pkgs.gawk} -i inplace '/^[[:space:]]*\[/ { skip = $1 == "[idle.behavior.hibernate]" || $1 == "[widget.stay]" } !skip' "$settings"
+    fi
+    : > "$marker"
     exec ${lib.getExe config.programs.noctalia.package} "$@"
   '';
 in

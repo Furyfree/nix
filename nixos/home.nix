@@ -92,6 +92,7 @@ in
           "mise/conf.d/nixos.toml"
           "voxtype/config.toml"
           "MangoHud/MangoHud.conf"
+          "luciole/config.toml"
         ]
         (name: {
           source = link name;
