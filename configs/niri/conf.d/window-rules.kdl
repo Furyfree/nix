@@ -112,14 +112,6 @@ window-rule {
     }
 }
 
-// Blur Noctalia's visible surfaces.
-layer-rule {
-    match namespace=r#"^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$"#
-    background-effect {
-        blur true
-    }
-}
-
 // Noctalia's blurred wallpaper behind the overview, on in home-manager/niri.nix.
 layer-rule {
     match namespace=r#"^noctalia-backdrop$"#
