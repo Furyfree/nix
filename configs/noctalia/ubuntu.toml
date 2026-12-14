@@ -9,6 +9,12 @@ action = "lock_and_suspend"
 [bar.default]
 center = ["mic", "caffeine", "group:time", "weather", "timer", "notifications"]
 
+# The lock screen stays off the fingerprint reader: Noctalia freezes when a
+# password is typed while it waits on the reader. sudo and polkit keep the
+# finger. https://github.com/Furyfree/nix/issues/151
+[lockscreen]
+fingerprint = false
+
 # The laptop panel is 1536x960 logical at scale 1.25, where config.toml's
 # eDP-1 layout is the NixOS laptop's 1920x1080; the same layout, centered.
 [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]

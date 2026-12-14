@@ -16,8 +16,8 @@
 
   networking.hostName = "laptop";
 
-  # Enroll with fingerprint setup; password login stays available.
-  services.fprintd.enable = true;
+  # Fingerprint (services.fprintd) stays off until Noctalia's lock screen stops
+  # freezing on it. https://github.com/Furyfree/nix/issues/151
 
   # A closed lid suspends, then hibernates after two hours, so a laptop in a
   # bag doesn't keep the disk key in memory for days; waking from

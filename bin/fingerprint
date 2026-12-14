@@ -4,8 +4,9 @@
 # services.fprintd on NixOS, which also adds it to PAM there. On Ubuntu, setup
 # turns on Ubuntu's own fprintd PAM profile, for sudo, polkit and logins, only
 # once a finger verifies, so a reader that cannot enroll never holds up a
-# login. Noctalia's lock screen asks fprintd itself; configs/noctalia/ubuntu.toml
-# turns that on.
+# login. Noctalia's lock screen would ask fprintd itself, but
+# configs/noctalia/ubuntu.toml keeps that off until
+# https://github.com/Furyfree/nix/issues/151 is done.
 set -euo pipefail
 
 fprint=net.reactivated.Fprint
