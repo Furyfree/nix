@@ -150,9 +150,9 @@ in
     desktopEntries = {
       teams = {
         name = "Teams";
-        exec = "launch focus-webapp https://teams.microsoft.com/";
+        exec = "launch focus-webapp https://teams.cloud.microsoft/";
         icon = "teams";
-        settings.StartupWMClass = "brave-teams.microsoft.com__-Default";
+        settings.StartupWMClass = "brave-teams.cloud.microsoft__-Default";
       };
       outlook = {
         name = "Outlook";
