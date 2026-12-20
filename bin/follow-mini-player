@@ -2,7 +2,8 @@
 # Niri has no window on every workspace. When you switch workspace, move
 # Brave's picture-in-picture window, such as Spotify's mini player, on that
 # monitor along without focus. As in Niri's window rule, it is the Brave window
-# whose title lacks Brave's " - Brave Origin" suffix.
+# whose title lacks Brave's " - Brave Origin" suffix, or any floating Ardia
+# window whose app id starts with ardia-pip-.
 niri msg -j event-stream |
   jq --unbuffered -r '.WorkspaceActivated // empty | select(.focused) | .id' |
   while read -r workspace; do
@@ -12,8 +13,11 @@ niri msg -j event-stream |
         INDEX($workspaces[]; .id) as $by_id
         | $by_id["\($id)"] as $to
         | .[]
-        | select(.app_id == "brave-origin" and .is_floating and .workspace_id != $id)
-        | select(.title // "" | endswith(" - Brave Origin") | not)
+        | select(.is_floating and .workspace_id != $id)
+        | select(
+            (.app_id // "" | startswith("ardia-pip-"))
+            or (.app_id == "brave-origin"
+              and (.title // "" | endswith(" - Brave Origin") | not)))
         | select($by_id["\(.workspace_id)"].output == $to.output)
         | "\(.id) \($to.name // $to.idx)"' |
       while read -r window to; do

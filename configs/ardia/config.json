@@ -1,0 +1,16 @@
+{
+  "settings": {
+    "addressBar": "sidebar",
+    "bookmarksBar": "newTab",
+    "commandBarPlacement": "centred",
+    "newTabOpens": "commandBar",
+    "newTabPosition": "nextToCurrent",
+    "pageFrame": 4,
+    "peekModifier": "alt",
+    "searchEngine": "brave",
+    "shareTabsAcrossWindows": true,
+    "sidebarSide": "right",
+    "tidyTabs": true,
+    "undoReopensClosedTab": true
+  }
+}

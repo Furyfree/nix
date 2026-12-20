@@ -74,9 +74,10 @@ window-rule {
 }
 
 // Brave's picture-in-picture window, such as Spotify's mini player, has the
-// page title without Brave's " - Brave Origin" suffix.
+// page title without Brave's " - Brave Origin" suffix. Ardia's pop-out windows
+// have their own app id, ardia-pip-<token>.
 window-rule {
-    match app-id=r#"^brave-origin$"#
+    match app-id=r#"^(brave-origin|ardia-pip-.*)$"#
     exclude title=r#" - Brave Origin$"#
     open-floating true
     open-focused false

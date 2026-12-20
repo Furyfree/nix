@@ -99,6 +99,10 @@ Obsidian's are missing. Run `systemctl --user restart noctalia`, then
   the address bar, Do Not Track, no usage reports, no background apps, no
   graphics acceleration, and languages and spellcheck in English (UK) and
   Danish.
+- Ardia takes its settings from `configs/ardia/config.json`, which wins over
+  its Settings page at every start. In its first-run setup, skip the Command
+  Line plugin (the Nix package has the same tool) and turn off usage reports;
+  from the Chrome Web Store, install 1Password.
 - ChatGPT, FotMob and Google Maps: open each web app once and sign in.
 
 ### AI

@@ -11,6 +11,13 @@
     };
   };
 
+  # 1Password only connects to browsers it knows, so its extension in Ardia
+  # needs this to unlock with the app.
+  environment.etc."1password/custom_allowed_browsers" = {
+    text = "ardia\n";
+    mode = "0644";
+  };
+
   nixpkgs.config.allowUnfreePackages = [
     "1password"
     "1password-cli"

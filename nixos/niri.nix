@@ -13,6 +13,18 @@
       enable = true;
       # GTK's file chooser, as under Hyprland.
       useNautilus = false;
+      # Ardia's pages stop updating after a popup closes unless Niri has this
+      # fix, which came after 26.04: https://github.com/Furyfree/nix/issues/155.
+      package = lib.mkIf (pkgs.niri.version == "26.04") (
+        pkgs.niri.overrideAttrs (old: {
+          patches = (old.patches or [ ]) ++ [
+            (pkgs.fetchpatch {
+              url = "https://github.com/niri-wm/niri/commit/5737cb4d3e5a255395bc369cbc3e6678c6b6c832.patch";
+              hash = "sha256-qrD+SwKwXxKDyJehoeStAtHzUg+zY5KcYi9m3MMWLAI=";
+            })
+          ];
+        })
+      );
     };
 
     services = {

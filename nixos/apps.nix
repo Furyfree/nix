@@ -28,6 +28,8 @@ let
   flea = inputs.flea.packages.${pkgs.stdenv.hostPlatform.system}.flea.override {
     installDesktopServices = false;
   };
+  # Ardia is tried next to Brave: https://github.com/Furyfree/nix/issues/155.
+  ardia = inputs.ardia.packages.${pkgs.stdenv.hostPlatform.system}.default;
   # Chrome-based apps list their contents for computer-use-linux only with this
   # flag. Signal and Fastmail stay without, so other programs cannot read them.
   accessible = pkg: pkg.override { commandLineArgs = "--force-renderer-accessibility"; };
@@ -92,6 +94,7 @@ in
     (accessible vscode)
     t3code
     brave
+    ardia
     signal-desktop
     discord
     spotify

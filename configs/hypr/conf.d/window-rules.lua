@@ -67,9 +67,10 @@ hl.window_rule({
 hl.window_rule({
     name = "brave-picture-in-picture",
     -- Brave's picture-in-picture window, such as Spotify's mini player, has
-    -- the page title without Brave's " - Brave Origin" suffix.
+    -- the page title without Brave's " - Brave Origin" suffix. Ardia's pop-out
+    -- windows have their own class, ardia-pip-<token>.
     match = {
-        class = "^brave-origin$",
+        class = "^(brave-origin|ardia-pip-.*)$",
         initial_title = "negative:.* - Brave Origin$",
     },
     float = true,

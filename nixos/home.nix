@@ -93,6 +93,7 @@ in
           "voxtype/config.toml"
           "MangoHud/MangoHud.conf"
           "luciole/config.toml"
+          "ardia/config.json"
         ]
         (name: {
           source = link name;

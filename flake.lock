@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "ardia": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797775390,
+        "narHash": "sha256-Lbu2T38BcxjyvKoRcBW9t5C7yc9omP9vwxX68UA0roU=",
+        "owner": "ardia-browser",
+        "repo": "ardia",
+        "rev": "e7bac5855c8db159bbb69ba8c3423447efe9025d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ardia-browser",
+        "repo": "ardia",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -152,6 +172,7 @@
     },
     "root": {
       "inputs": {
+        "ardia": "ardia",
         "flea": "flea",
         "home-manager": "home-manager",
         "luciole": "luciole",
