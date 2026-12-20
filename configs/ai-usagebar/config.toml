@@ -1,4 +1,4 @@
-# Claude, Codex and SuperGrok reuse their own CLI logins; no keys here.
+# Claude, Codex, SuperGrok and Antigravity (Gemini) reuse their own CLI logins; no keys here.
 [ui]
 primary = "openai"
 
@@ -9,6 +9,9 @@ enabled = true
 enabled = true
 
 [supergrok]
+enabled = true
+
+[antigravity]
 enabled = true
 
 # Enabled upstream by default; unused here.

@@ -16,6 +16,27 @@
         "type": "github"
       }
     },
+    "flea": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1797532147,
+        "narHash": "sha256-5tLDOwF12rhYqR7+nZpBGRnlOmyh212fuSyCK1IuloA=",
+        "owner": "thisisgm",
+        "repo": "flea",
+        "rev": "b243081f3985a4c96540f90a571abb6a182146c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "thisisgm",
+        "repo": "flea",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -43,11 +64,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797096870,
-        "narHash": "sha256-Ks2YzZWpNh1YIv7B1H+xW+rqiphMkyVH3NldZVjbu+M=",
+        "lastModified": 1797438370,
+        "narHash": "sha256-TfKjkZi1GoWGFcLOz9zyTIHilzwN0/C0A1QafXt2mTw=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "7c45f3997c46905090922daeec3192985d2e96a0",
+        "rev": "284f6d1dfcbaad1f9a6a44ac4f2f0e4b1c6d99ea",
         "type": "github"
       },
       "original": {
@@ -131,6 +152,7 @@
     },
     "root": {
       "inputs": {
+        "flea": "flea",
         "home-manager": "home-manager",
         "luciole": "luciole",
         "nix-darwin": "nix-darwin",
@@ -140,6 +162,27 @@
         "strata": "strata"
       }
     },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "flea",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797427257,
+        "narHash": "sha256-aJDw22pKz/G37ccUC6a38gSKImWBa9qIQmrRWjXcmmI=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "5c68049ceaec8a437a9b51c325e2f6fd40dedd94",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
     "strata": {
       "inputs": {
         "nixpkgs": [
@@ -147,11 +190,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797136928,
-        "narHash": "sha256-ml+JDcDEY6yiJ0BXOwwLrC3YjPwkDRhkgSTWO+5n/Yg=",
+        "lastModified": 1797524199,
+        "narHash": "sha256-29/KQyHRzpsUvMmEzZHwIczp7CeMaMGBVEGuep3zkTY=",
         "owner": "lgse",
         "repo": "strata",
-        "rev": "fd751be7418cd1e0caa680a0efa820a26dca7656",
+        "rev": "638b614f68f027cdf0597e793063a052aa45e63d",
         "type": "github"
       },
       "original": {

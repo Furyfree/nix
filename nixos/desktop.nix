@@ -160,6 +160,9 @@ in
       udiskie
       zathura
       libnotify
+      # ai-usagebar reads agy's (Antigravity's) sign-in from the keyring through
+      # secret-tool.
+      libsecret
       # Noctalia plugin commands: area selection, screen mirror, crash reports
       # and the tailnet plugin's gio.
       slurp
@@ -182,5 +185,11 @@ in
       noto-fonts-color-emoji
       terminus_font
     ];
+    # Apps that ask for a generic family get DejaVu otherwise; Flea draws its
+    # whole window in the generic monospace one.
+    fonts.fontconfig.defaultFonts = {
+      monospace = [ "JetBrainsMono Nerd Font Mono" ];
+      sansSerif = [ "Inter" ];
+    };
   };
 }

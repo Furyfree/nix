@@ -57,7 +57,7 @@ directory = "~/Pictures/Wallpapers"
 [bar.default]
 start = ["workspaces"]
 center = ["mic", "caffeine", "stay", "group:time", "weather", "timer", "notifications"]
-end = ["ai-usage", "recorder", "group:alerts", "battery", "tray", "group:system"]
+end = ["ai-usage", "ai-usage-gemini", "recorder", "group:alerts", "battery", "tray", "group:system"]
 background_opacity = 0.80
 widget_spacing = 10
 font_family = "JetBrainsMono Nerd Font Propo"
@@ -101,6 +101,11 @@ hide_when_empty = false
 [widget.ai-usage]
 type = "felipeartur/ai-usagebar:bar"
 vendor = "anthropic"
+show_name = true
+
+[widget.ai-usage-gemini]
+type = "felipeartur/ai-usagebar:bar"
+vendor = "antigravity"
 show_name = true
 
 [widget.tailnet]
