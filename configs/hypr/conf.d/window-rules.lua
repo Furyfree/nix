@@ -30,6 +30,12 @@ hl.window_rule({
     center = true,
 })
 hl.window_rule({
+    name = "network-connections",
+    match = { class = "^nm-connection-editor$" },
+    float = true,
+    center = true,
+})
+hl.window_rule({
     name = "steam-settings-and-friends",
     -- Steam gives these and its main window the same class and window type.
     -- Keep the app match and narrow it to these two initial titles.

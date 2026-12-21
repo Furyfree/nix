@@ -24,6 +24,7 @@ window-rule {
 // These float at their own size, centred.
 window-rule {
     match app-id=r#"^org\.gnome\.Calculator$"#
+    match app-id=r#"^nm-connection-editor$"#
     open-floating true
 }
 
