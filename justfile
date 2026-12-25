@@ -25,6 +25,10 @@ check-hyprland:
 check-niri:
     scripts/check-niri.sh
 
+# Check that the agents' hook approves only GitHub reads
+check-approve-gh-reads:
+    scripts/check-approve-gh-reads.sh
+
 # Lint every shell script, found by its #! line, at warning level
 check-shell:
     git ls-files -z | xargs -0 awk 'FNR == 1 && /^#!.*[/ ](ba|da)?sh( |$)/ { print FILENAME } { nextfile }' | xargs -d '\n' shellcheck -S warning

@@ -1,9 +1,80 @@
 #!/usr/bin/env bash
-# Codex PermissionRequest hook: approve a lone gh api read. Anything with a
-# write flag or a second command goes to the user.
-cmd=$(jq -r '.tool_input.command // empty | if type == "array" then join(" ") else . end')
-bare=$(sed -E "s/'[^']*'//g; s/\"[^\"]*\"//g" <<<"$cmd")
-[[ $bare == "gh api "* ]] || exit 0
-[[ $bare =~ [\;\&\|\`\$\<\>] || $bare == *$'\n'* ]] && exit 0
-[[ " $bare" =~ \ (-X|--method|-f|-F|--field|--raw-field|--input) ]] && exit 0
+# PermissionRequest hook for Claude Code and Codex: approve a Bash command that
+# holds a gh api read when every other part is a GitHub read, a text filter, echo
+# or cd too. Anything it does not know, or an error, prints nothing, and the
+# agent asks the user. scripts/check-approve-gh-reads.sh tests it.
+prog=$(cat <<'JQ'
+# The pieces a command may hold: spaces, separators, output thrown away, and
+# words without expansion. Any other character leaves a gap below.
+def pieces: "[ \t]+\\\\\n|[ \t]+"
+  + "|\n|;|&&|\\|\\|?"
+  + "|(?:[12]?>[ \t]*/dev/null|2>&1)(?=[\\s;&|]|$)"
+  + "|(?:[^\\s;&|<>()'\"`$\\\\#{}*!\\[\\]]|\\{(?:owner|repo|branch)\\}|'[^']*'|\"[^\"`$\\\\]*\")+";
+def unquote:
+  [match("'[^']*'|\"[^\"]*\"|[^'\"]+"; "g").string
+   | if test("^['\"]") then .[1:-1] else . end] | join("");
+def field: test("^[^=@]+=(?!@)");
+def query: test("^query=\\s*(query\\b|\\{)") and (test("mutation|subscription"; "i") | not);
+
+# gh api's arguments: only flags known to read, one endpoint, and GET.
+def read:
+  {rest: ., paths: [], fields: [], get: false, ok: true}
+  | until(.rest == [] or (.ok | not);
+      .rest[0] as $a | (.rest[1] // "") as $b
+      | if $a | test("^(--paginate|--slurp|--include|-i|--silent)$") then .rest |= .[1:]
+        elif $a | test("^(--jq|--template|--cache)=") then .rest |= .[1:]
+        elif $a | test("^(--jq|-q|--template|-t|--cache)$") then .rest |= .[2:]
+        elif $a | test("^(-X|--method=)GET$") then .get = true | .rest |= .[1:]
+        elif ($a | test("^(-X|--method)$")) and $b == "GET" then .get = true | .rest |= .[2:]
+        elif ($a | test("^(-H|--header)$")) and ($b | test("^(Accept|X-GitHub-Api-Version):"; "i"))
+        then .rest |= .[2:]
+        elif ($a | test("^(-f|-F|--field|--raw-field)$")) and ($b | field)
+        then .fields += [$b] | .rest |= .[2:]
+        elif $a | test("^[^-?]") and (contains("://") | not) then .paths += [$a] | .rest |= .[1:]
+        else .ok = false end)
+  | .ok and (.paths | length) == 1
+    and (if .paths == ["graphql"]
+         then [.fields[] | select(startswith("query="))] | length > 0 and all(.[]; query)
+         else .get or .fields == [] end);
+
+# gh's own commands that only read; --web would open a browser.
+def ghread:
+  (.[:2] | join(" ") | test("^((issue|pr|release|run|repo|label) (view|list)|pr (diff|checks)|search (repos|issues|prs|code|commits))$"))
+  and (any(.[]; test("^(--web|-w)")) | not);
+
+# Filters get flags that neither write nor name a file, and at most one pattern.
+def filter($flags; $words):
+  all(.[] | select(startswith("-")); test("^(" + $flags + ")$"))
+  and ([.[] | select(startswith("-") | not)] | length) <= $words;
+def harmless:
+  .[0] as $cmd | .[1:]
+  | if $cmd == "gh" then (.[0] == "api" and (.[1:] | read)) or ghread
+    elif $cmd == "echo" then true
+    elif $cmd == "cd" then length == 1 and (.[0] | startswith("-") | not)
+    elif $cmd == "jq" then filter("-[rcesnSMj]+"; 1)
+    elif $cmd == "grep" then filter("-[EFPcinovwxABCm0-9]+"; 1)
+    elif $cmd == "head" or $cmd == "tail" then map(sub("^[0-9]+$"; "-0")) | filter("-[nc]?[0-9]*"; 0)
+    elif $cmd == "wc" then filter("-[lwcm]+"; 0)
+    elif $cmd == "sort" then filter("-[nrufVk0-9,]+"; 0)
+    elif $cmd == "uniq" then filter("-[cdui]+"; 0)
+    elif $cmd == "cut" then filter("-[dfcs].*"; 0)
+    elif $cmd == "tr" then filter("-[dsc]+"; 2)
+    elif $cmd == "sed" then length == 2 and .[0] == "-n" and (.[1] | test("^[0-9]+(,[0-9]+)?p$"))
+    elif $cmd == "base64" then filter("-d|-D|--decode"; 0)
+    else false end;
+
+.tool_input.command
+| if type != "string" or length > 10000 then false
+  else . as $command
+    | [match(pieces; "g").string] as $p
+    | ($p | join("")) == $command
+      and ([$p[] | select(test("^[ \t]") or test("^([12]?>|2>&1)") | not)]
+           | reduce .[] as $w ([[]]; if $w | test("^(\n|;|&&|\\|\\|?)$") then . + [[]]
+                                     else .[-1] += [$w | unquote] end)
+           | map(select(. != []))
+           | any(.[]; .[:2] == ["gh", "api"]) and all(.[]; harmless))
+  end
+JQ
+)
+[[ $(jq "$prog" 2>/dev/null) == true ]] || exit 0
 echo '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"allow"}}}'

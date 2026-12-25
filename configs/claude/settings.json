@@ -2,10 +2,9 @@
   "permissions": {
     "defaultMode": "auto",
     "ask": [
-      "Bash(git commit:*)",
       "Bash(git push:*)",
       "Bash(git -C * push*)",
-      "Bash(git tag:*)",
+      "Bash(nix develop *git push*)",
       "Bash(gh pr create:*)",
       "Bash(gh api -f*)",
       "Bash(gh api -F*)",
@@ -18,6 +17,19 @@
       "Bash(gh api *--input*)"
     ],
     "deny": ["Bash(sudo:*)"]
+  },
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/Projects/nix/configs/codex/approve-gh-reads\""
+          }
+        ]
+      }
+    ]
   },
   "autoMemoryEnabled": false
 }
