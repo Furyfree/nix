@@ -2,3 +2,5 @@
 # Neovim rewrites its lock file with LF on every machine, Windows too, where
 # Git would otherwise check it out with CRLF and then report it changed.
 configs/nvim/nvim-pack-lock.json text eol=lf
+# Agent hooks are Bash scripts; with CRLF their shebang fails on Windows.
+configs/*/approve-gh-reads text eol=lf

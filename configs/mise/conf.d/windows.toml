@@ -28,6 +28,8 @@ tealdeer = "latest"
 neovim = "latest"
 # Neovim builds its tree-sitter parsers with it.
 tree-sitter = "latest"
+# The agents' hook approve-gh-reads reads commands with it.
+jq = "latest"
 # For agents: GitHub, search and videos.
 gh = "latest"
 ripgrep = "latest"

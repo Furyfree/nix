@@ -8,6 +8,10 @@ item = "n6imsp5vfs5nmlt5rmxgs6zdci"
 [[ssh-keys]]
 item = "3ppqekfxnmjtg2iapnr5d7gewi"
 
+# New homelab, backup box and VPS
+[[ssh-keys]]
+item = "ve2y5nrcvyaweaxlas7fcsps6e"
+
 # Personal
 [[ssh-keys]]
 item = "3psgdyql5u5zlpamsfc4xr7cbu"
