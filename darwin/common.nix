@@ -65,7 +65,8 @@ _:
     # Command-line tools the shared configs use, as home-manager/cli-tools.nix lists
     # them for NixOS; a tool added there goes here too.
     # macOS and the Command Line Tools provide Git, clangd, clang-format, file,
-    # zip and unzip; Nix installs nixd and nh, which Homebrew lacks.
+    # zip and unzip; Nix installs nixd, nh, nix-search-tv and Tangled's CLI, which
+    # Homebrew lacks.
     brews = [
       "starship"
       "sheldon"

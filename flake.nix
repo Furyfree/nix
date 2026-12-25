@@ -18,16 +18,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Built against our nixpkgs, as Strata is.
-    luciole = {
-      url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # Built against our nixpkgs, as Strata is.
-    flea = {
-      url = "github:thisisgm/flea";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # Built against our nixpkgs, as Strata is.
     ardia = {
       url = "github:ardia-browser/ardia";
       inputs.nixpkgs.follows = "nixpkgs";

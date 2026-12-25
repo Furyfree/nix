@@ -99,10 +99,12 @@ EOF
       ;;
     search)
       cat <<'EOF'
-usage: nix-workstation search [packages|options|prs|issues] QUERY...   (alias: nsearch)
+usage: nix-workstation search [packages|options|prs|issues] [QUERY...]   (alias: nsearch)
 
 Search nixpkgs packages, NixOS and Home Manager options, or nixpkgs pull
 requests and issues (nh search). nh search --help lists its options.
+Without a query, open a list that narrows as you type, with descriptions
+beside it (nix-search-tv and fzf).
 EOF
       ;;
     desktop)
@@ -161,7 +163,7 @@ Commands (alias):
   info (ninfo)                 list system generations
   rollback (nrollback) GEN     macOS: switch to an earlier generation
   clean (nclean)               remove old generations; keeps the newest 10
-  search (nsearch) QUERY...    search packages and options
+  search (nsearch) [QUERY...]  search packages and options
   desktop (ndesktop) [NAME]    show or pick the compositor for the next boot
   mise (mup)                   upgrade Mise tools
   nvim (vup)                   update Neovim's plugins
@@ -464,6 +466,18 @@ cmd_update() {
   build
 }
 
+# With a query, nh search; without, a live list of packages and options.
+cmd_search() {
+  if (($#)); then
+    nh search "$@"
+    return
+  fi
+  local indexes=nixpkgs,nixos,home-manager
+  $darwin && indexes=nixpkgs,darwin,home-manager
+  nix-search-tv print --indexes "$indexes" |
+    fzf --preview "nix-search-tv preview --indexes $indexes {}"
+}
+
 cmd_pin() {
   $darwin && die 'pinned apps are NixOS only'
   $home && die 'pinned apps are NixOS only'
@@ -492,7 +506,7 @@ case $command in
       nh clean all --no-gcroots --keep 10 --ask "$@"
     fi
     ;;
-  search) nh search "$@" ;;
+  search) cmd_search "$@" ;;
   update) cmd_update "$@" ;;
   pin) cmd_pin "$@" ;;
   mise) (($# == 0)) || usage mise; mise upgrade ;;

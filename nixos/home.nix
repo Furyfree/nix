@@ -44,7 +44,7 @@ in
       lib.mapAttrs'
         (name: package: lib.nameValuePair "applications/${name}" { source = hidden package name; })
         {
-          "nvim.desktop" = pkgs.neovim;
+          "org.neovim.nvim.desktop" = pkgs.neovim;
           "yazi.desktop" = pkgs.yazi;
           "qt5ct.desktop" = pkgs.libsForQt5.qt5ct;
           "qt6ct.desktop" = pkgs.qt6Packages.qt6ct;
@@ -92,7 +92,6 @@ in
           "mise/conf.d/nixos.toml"
           "voxtype/config.toml"
           "MangoHud/MangoHud.conf"
-          "luciole/config.toml"
           "ardia/config.json"
         ]
         (name: {

@@ -13,21 +13,6 @@ let
   # "Show in folder". File dialogs stay GTK's, since Strata's chooser handles
   # local files only (strata#176).
   strata = inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  # Luciole is tried next to Strata: https://github.com/Furyfree/nix/issues/146.
-  # Its FileManager1 service is dropped: dbus-broker finds it through
-  # /run/current-system/sw/share before Strata's, so Luciole would take over
-  # "Show in folder".
-  luciole = inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
-    postInstall = (old.postInstall or "") + ''
-      rm $out/share/dbus-1/services/dev.noctalia.luciole.FileManager1.service
-    '';
-  });
-  # Flea is tried next to Strata and Luciole: https://github.com/Furyfree/nix/issues/146.
-  # Its file-chooser portal and FileManager1 service stay out, so Strata stays
-  # the file manager and file dialogs stay GTK's.
-  flea = inputs.flea.packages.${pkgs.stdenv.hostPlatform.system}.flea.override {
-    installDesktopServices = false;
-  };
   # Ardia is tried next to Brave: https://github.com/Furyfree/nix/issues/155.
   ardia = inputs.ardia.packages.${pkgs.stdenv.hostPlatform.system}.default;
   # Chrome-based apps list their contents for computer-use-linux only with this
@@ -77,15 +62,6 @@ in
 
   environment.systemPackages = with pkgs; [
     strata
-    luciole
-    flea
-    # Flea thumbnails only what a .thumbnailer file declares (video, JPEG, PNG,
-    # WebP, HEIC and AVIF here), and reads .tar.* archives through bsdtar.
-    ffmpegthumbnailer
-    gdk-pixbuf
-    webp-pixbuf-loader
-    libheif.out # the default output leaves out its .thumbnailer file
-    libarchive
     loupe
     gnome-calculator
     celluloid

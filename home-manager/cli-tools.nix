@@ -56,6 +56,8 @@ with pkgs;
   ffmpeg
   # nix-workstation, and Noctalia's plugin commands on the desktops.
   jq
+  # nix-workstation search's live list.
+  nix-search-tv
   # Mise owns runtimes and developer tools; Nix provides Mise itself.
   mise
   tree-sitter

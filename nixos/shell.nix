@@ -30,5 +30,7 @@
     };
   };
 
-  environment.systemPackages = import ../home-manager/cli-tools.nix pkgs;
+  # Tangled's CLI, which the Ubuntu work laptop leaves out, so it is not in
+  # cli-tools.nix.
+  environment.systemPackages = import ../home-manager/cli-tools.nix pkgs ++ [ pkgs.tangled-cli ];
 }

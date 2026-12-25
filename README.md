@@ -25,7 +25,7 @@ npin [APP]         # NixOS: bump only the apps in nixos/pins/, check, build
 ninfo              # list generations
 nrollback N        # Mac: switch back to generation N
 nclean             # remove old generations
-nsearch QUERY      # search packages and options
+nsearch [QUERY]    # search packages and options
 ndesktop [NAME]    # Linux: show or pick the compositor for the next boot
 mup                # upgrade Mise tools; mise install after a switch
 vup                # update Neovim's plugins; commit their lock file

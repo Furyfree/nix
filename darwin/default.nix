@@ -54,8 +54,13 @@ in
     caskArgs.fontdir = "/Library/Fonts";
   };
 
-  # Homebrew has no nh, which switches and cleans as on NixOS.
-  environment.systemPackages = [ pkgs.nh ];
+  # Homebrew has none of nh, which switches and cleans as on NixOS,
+  # nix-search-tv, which lists packages and options for search, or Tangled's CLI.
+  environment.systemPackages = [
+    pkgs.nh
+    pkgs.nix-search-tv
+    pkgs.tangled-cli
+  ];
   home-manager.users.${user} = import ./home.nix;
   system.stateVersion = 6;
 

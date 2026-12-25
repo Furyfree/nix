@@ -170,8 +170,9 @@ in
       glib
       # The computer-use skill's screenshots.
       grim
-      # Noctalia template hooks, such as LibreOffice's.
-      python3
+      # Noctalia template hooks, such as LibreOffice's. Python's offline docs
+      # do not build in nixpkgs: https://github.com/Furyfree/nix/issues/158.
+      (removeAttrs python3 [ "doc" ])
       bibata-cursors
       papirus-icon-theme
       adw-gtk3
@@ -185,8 +186,7 @@ in
       noto-fonts-color-emoji
       terminus_font
     ];
-    # Apps that ask for a generic family get DejaVu otherwise; Flea draws its
-    # whole window in the generic monospace one.
+    # Apps that ask for a generic family get DejaVu otherwise.
     fonts.fontconfig.defaultFonts = {
       monospace = [ "JetBrainsMono Nerd Font Mono" ];
       sansSerif = [ "Inter" ];

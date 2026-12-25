@@ -30,11 +30,7 @@ in
 
   services.pods = {
     enable = true;
-    # Built with the Rust that pods' rust-toolchain.toml asks for, until
-    # nixpkgs' default catches up.
-    package = pkgs.callPackage "${pods.src}/packaging/nix/package.nix" {
-      inherit (pkgs.rustPackages_1_100) rustPlatform;
-    };
+    package = pkgs.callPackage "${pods.src}/packaging/nix/package.nix" { };
   };
 
   # The default apps, gh opening the browser in its own systemd unit, and VS

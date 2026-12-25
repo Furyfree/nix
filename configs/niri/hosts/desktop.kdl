@@ -64,18 +64,14 @@ binds {
     Mod+Shift+Equal hotkey-overlay-title="Taller window" { set-window-height "+50"; }
 }
 
-// Trial against NVIDIA's flicker at 4K 240 Hz, where DisplayPort 1.4 needs
-// DSC: https://forums.developer.nvidia.com/t/displayport-dsc-4k-240hz-flickering-artifacts/294490
-// Niri composites every frame instead of handing windows straight to the screen.
-// If it still flickers, set the MSI's mode to "3840x2160@119.999": 4K at
-// 120 Hz needs no DSC. Flicker that stays at 120 Hz is not this bug.
 debug {
-    disable-direct-scanout
     // Brings a window to the front when its tray icon is clicked (checked with
     // Loft and 1Password on 2026-12-04).
     // Noctalia's tray sends no activation token, so niri ignores the focus
     // request an app makes after a tray click. This honors it, but any app that
     // asks can then take focus:
     // https://github.com/YaLTeR/niri/wiki/Configuration:-Debug-Options
+    // Drop it once a Noctalia release after 5.8.0 has the fix:
+    // https://github.com/noctalia-dev/noctalia/pull/5521
     honor-xdg-activation-with-invalid-serial
 }
