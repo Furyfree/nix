@@ -102,11 +102,15 @@ gh auth login   # SSH, and skip uploading a key: it is on GitHub already
 
 ## Develop
 
+Once per clone, run `direnv allow`; it loads the tools when you enter the folder
+(`nix develop` does the same without direnv). Then:
+
 ```sh
-nix develop path:.
-just check
+just check   # run every check at the same time
+just fix     # repair what can be repaired
 ```
 
+The shell also turns on a scan that stops a commit with a secret in it.
 `just --list` shows the other recipes. Build a host without activating it with
 `nh os build`.
 

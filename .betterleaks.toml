@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+# T3 Code's keybindings: their "key" fields name keyboard keys.
+[[allowlists]]
+paths = ['''^configs/t3code/keybindings\.json$''']
+
+# A printf template in an old, deleted script, not a password.
+[[allowlists]]
+regexTarget = "line"
+regexes = ['''PASSWORD=%s''']

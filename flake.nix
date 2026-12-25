@@ -102,10 +102,12 @@
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
         in
         pkgs.mkShellNoCC {
-          UV_PYTHON = "${pkgs.python3}/bin/python3";
-          UV_PYTHON_DOWNLOADS = "never";
-          # pwsh reports usage on start unless this is set.
-          POWERSHELL_TELEMETRY_OPTOUT = "1";
+          env = {
+            UV_PYTHON = "${pkgs.python3}/bin/python3";
+            UV_PYTHON_DOWNLOADS = "never";
+            # pwsh reports usage on start unless this is set.
+            POWERSHELL_TELEMETRY_OPTOUT = "1";
+          };
           packages = with pkgs; [
             python3
             uv
@@ -122,11 +124,16 @@
             openssh
             powershell
             shellcheck
-            gitleaks
+            betterleaks
             # nix-workstation pin: nvfetcher, and gpgv for Claude Desktop's index
             nvfetcher
             gnupg
           ];
+
+          # Turns on the secret scan before each commit, only in this repository.
+          shellHook = ''
+            test -d .githooks && git config core.hooksPath .githooks
+          '';
         };
 
       nixosConfigurations = {
