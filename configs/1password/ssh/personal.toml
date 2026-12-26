@@ -4,13 +4,13 @@
 [[ssh-keys]]
 item = "n6imsp5vfs5nmlt5rmxgs6zdci"
 
-# Homelab
+# Old homelab key, still in use on the MS-A2. Remove it when the MS-A2 is reinstalled.
 [[ssh-keys]]
 item = "3ppqekfxnmjtg2iapnr5d7gewi"
 
 # New homelab, backup box and VPS
 [[ssh-keys]]
-item = "ve2y5nrcvyaweaxlas7fcsps6e"
+item = "bktqjpnkzgvpud3fovpb53ubd4"
 
 # Personal
 [[ssh-keys]]
