@@ -3,3 +3,4 @@
 prefix_rule(pattern = ["git", ["commit", "push", "tag"]], decision = "prompt")
 prefix_rule(pattern = ["gh", "pr", "create"], decision = "prompt")
 prefix_rule(pattern = ["gh", "api"], decision = "prompt")
+prefix_rule(pattern = [["ssh", "scp", "sftp"]], decision = "prompt")

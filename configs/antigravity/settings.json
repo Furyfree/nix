@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "ask": [
+      "command(git commit)",
+      "command(git push)",
+      "command(regex:git -C .+ push)",
+      "command(git tag)",
+      "command(gh pr create)",
+      "command(gh api)",
+      "command(ssh)",
+      "command(scp)",
+      "command(sftp)"
+    ]
+  }
+}

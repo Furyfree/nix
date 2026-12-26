@@ -33,6 +33,7 @@ in
     merge ${config.xdg.configHome}/ai-usagebar/config.toml ${../configs/ai-usagebar/config.toml} toml
     merge ${config.home.homeDirectory}/.codex/config.toml ${../configs/codex/linux.toml} toml
     merge ${config.home.homeDirectory}/.grok/config.toml ${../configs/grok/config.toml} toml
+    merge ${config.home.homeDirectory}/.gemini/antigravity-cli/settings.json ${../configs/antigravity/settings.json} json
     merge ${config.xdg.configHome}/opencode/opencode.jsonc ${../configs/opencode/opencode.json} json
     merge ${config.xdg.configHome}/opencode/cli.json ${../configs/opencode/cli.json} json
     merge ${config.home.homeDirectory}/.pi/agent/settings.json ${../configs/pi/settings.json} json

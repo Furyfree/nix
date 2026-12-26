@@ -20,7 +20,10 @@
       "gh api *-X*": "ask",
       "gh api *--method*": "ask",
       "gh api *--input*": "ask",
-      "sudo *": "ask"
+      "sudo *": "ask",
+      "ssh *": "ask",
+      "scp *": "ask",
+      "sftp *": "ask"
     },
     "doom_loop": "ask"
   },
