@@ -20,12 +20,20 @@ let
   accessible = pkg: pkg.override { commandLineArgs = "--force-renderer-accessibility"; };
   # Netflix's AV1 video stays black on Wayland with NVIDIA unless Brave skips
   # GPU memory buffers: https://github.com/Furyfree/nix/issues/154.
-  brave = pkgs.brave-origin.override {
-    commandLineArgs = lib.concatStringsSep " " (
-      [ "--force-renderer-accessibility" ]
-      ++ lib.optional config.hardware.nvidia.enabled "--disable-gpu-memory-buffer-video-frames"
-    );
-  };
+  # The variable is needed too: at-spi2-core reports accessibility as off until
+  # a program listens, and Brave asks only once, when it starts.
+  brave =
+    (pkgs.brave-origin.override {
+      commandLineArgs = lib.concatStringsSep " " (
+        [ "--force-renderer-accessibility" ]
+        ++ lib.optional config.hardware.nvidia.enabled "--disable-gpu-memory-buffer-video-frames"
+      );
+    }).overrideAttrs
+      (old: {
+        preFixup = old.preFixup + ''
+          gappsWrapperArgs+=(--set ACCESSIBILITY_ENABLED 1)
+        '';
+      });
 in
 {
   programs = {
