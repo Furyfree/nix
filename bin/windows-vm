@@ -348,7 +348,8 @@ cmd_launch() {
   # /drive brings ~/Windows along as \\tsclient\Shared, so a fresh VM needs no
   # guest SMB settings for \\host.lan\Data.
   local args=(-grab-keyboard /sound /microphone /clipboard /dynamic-resolution
-    /gfx:AVC444 "/title:Windows VM" "/floatbar:sticky:off,default:visible,show:fullscreen" /f
+    /gfx:AVC444 "/title:Windows VM" /wm-class:windows-vm
+    "/floatbar:sticky:off,default:visible,show:fullscreen" /f
     "/scale-desktop:${scale:-100}" "/drive:Shared,$shared")
   # Booted is not yet ready for Remote Desktop: retry while FreeRDP cannot
   # connect, but not after a closed window or a rejected login.
