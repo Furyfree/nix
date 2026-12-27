@@ -21,6 +21,10 @@
     ],
     "deny": ["Bash(sudo:*)"]
   },
+  "deniedMcpServers": [
+    { "serverName": "claude.ai Fastmail" },
+    { "serverUrl": "https://api.fastmail.com/*" }
+  ],
   "hooks": {
     "PermissionRequest": [
       {
