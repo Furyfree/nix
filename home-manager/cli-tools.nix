@@ -52,6 +52,8 @@ with pkgs;
   duf
   tokei
   nmap
+  # dig; macOS ships its own, so the Mac has no brew for it.
+  dnsutils
   gitleaks
   ffmpeg
   # nix-workstation, and Noctalia's plugin commands on the desktops.
