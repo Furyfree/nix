@@ -125,7 +125,7 @@ if ! has_source duxlabs-archive-keyring; then
 fi
 
 apt_install zsh git git-lfs build-essential ghostty brave-origin 1password 1password-cli \
-  docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin wireguard-tools \
+  docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin wireguard-tools network-manager-openconnect-gnome \
   libpam-pwquality
 
 # Password strength: at least 8 characters with a digit, a lower- and an
@@ -308,6 +308,17 @@ install_obs() {
   apt_install obs-studio
 }
 
+install_wireshark() {
+  # Capture without root: dumpcap gets the capture capabilities, for members of
+  # the wireshark group alone.
+  echo 'wireshark-common wireshark-common/install-setuid boolean true' | sudo debconf-set-selections
+  apt_install wireshark
+  if ! id -nG "$USER" | tr ' ' '\n' | grep -qx wireshark; then
+    log "group wireshark; it applies at the next login"
+    sudo usermod -aG wireshark "$USER"
+  fi
+}
+
 install_flatpaks() {
   apt_install flatpak
   flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -371,6 +382,7 @@ nice_to_have 'T3 Code' install_t3code
 nice_to_have 'JetBrains Toolbox' install_toolbox
 nice_to_have 'the daily apps' install_daily_apps
 nice_to_have 'OBS Studio' install_obs
+nice_to_have 'Wireshark' install_wireshark
 nice_to_have 'Flatpaks' install_flatpaks
 nice_to_have 'the Niri desktop' install_desktop
 

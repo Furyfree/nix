@@ -9,6 +9,8 @@ uv = "latest"
 java = "corretto-25"
 # Git's pager (configs/git/config).
 delta = "latest"
+# The AWS CLI, for work scripts run outside a project.
+aws-cli = "latest"
 # Agents; ai-workflow links their shared rules and skills.
 "npm:@openai/codex" = "latest"
 "npm:@anthropic-ai/claude-code" = { version = "latest", allow_builds = ["@anthropic-ai/claude-code"] }
