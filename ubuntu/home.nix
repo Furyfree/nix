@@ -69,6 +69,11 @@ in
     # Keeps the big screen's workspaces first; configs/niri/hosts/ubuntu.kdl
     # starts it.
     file.".local/bin/big-screen-first".source = config.lib.workstation.script "big-screen-first";
+    # The .deb's claude-desktop with nixos/claude-desktop.nix's flags; the
+    # keybinds and its .desktop entries find this one first on the PATH.
+    file.".local/bin/claude-desktop".source = pkgs.writeShellScript "claude-desktop" ''
+      exec /usr/lib/claude-desktop/claude-desktop --password-store=gnome-libsecret --force-renderer-accessibility "$@"
+    '';
     # Ptyxis uses only profiles in its list, which also holds those made in its
     # own settings: add ours beside them and make it the default when it goes
     # in. Ptyxis has made a default of its own by then, since bootstrap.sh runs
