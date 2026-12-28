@@ -31,7 +31,13 @@ hl.window_rule({
 })
 hl.window_rule({
     name = "network-connections",
-    match = { class = "^nm-connection-editor$" },
+    match = { class = "^nm-(connection-editor|openconnect-auth-dialog)$" },
+    float = true,
+    center = true,
+})
+hl.window_rule({
+    name = "intune",
+    match = { class = "^Intune-portal$" },
     float = true,
     center = true,
 })
