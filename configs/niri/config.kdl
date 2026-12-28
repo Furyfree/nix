@@ -18,3 +18,6 @@ include optional=true "noctalia.kdl"
 // Per-machine monitors and keys, linked by nixos/niri.nix. Last, because an
 // include overrides only what comes before it.
 include optional=true "host.kdl"
+
+// This machine's private keys, kept out of Git; written by hand.
+include optional=true "local.kdl"
