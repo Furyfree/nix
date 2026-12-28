@@ -7,18 +7,18 @@ spawn-at-startup "noctalia"
 spawn-at-startup "big-screen-first"
 
 // The laptop panel sits left of the Dell P3222QE, bottom edges lined up: at
-// scale 1.25 the Dell is 3072x1728 logical and the panel 1536x960, so the
-// panel starts 1728 - 960 = 768 down. The Dell is matched by make, model and
+// scale 1.25 the Dell is 3072x1728 logical and at 1.1 the panel 1745x1090, so the
+// panel starts 1728 - 1090 = 638 down. The Dell is matched by make, model and
 // serial as niri msg outputs shows them, so another port or dock keeps it.
 output "eDP-1" {
     mode "1920x1200"
-    scale 1.25
-    position x=0 y=768
+    scale 1.1
+    position x=0 y=638
 }
 output "Dell Inc. DELL P3222QE 5007DH3" {
     mode "3840x2160"
     scale 1.25
-    position x=1536 y=0
+    position x=1745 y=0
 }
 
 // Five workspaces always exist on each screen; see desktop.kdl for the names.
