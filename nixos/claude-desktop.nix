@@ -33,7 +33,6 @@ let
       libGL
       libnotify
       libseccomp
-      libsecret
       libuuid
       libx11
       libxcb
@@ -51,7 +50,11 @@ let
       vulkan-loader
     ];
 
-    runtimeDependencies = [ (lib.getLib pkgs.systemdLibs) ];
+    # Opened at run time; without libsecret the sign-in is not saved.
+    runtimeDependencies = map lib.getLib [
+      pkgs.libsecret
+      pkgs.systemdLibs
+    ];
 
     installPhase = ''
       runHook preInstall
