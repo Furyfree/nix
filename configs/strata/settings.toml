@@ -87,3 +87,7 @@ watch_network_folders = true
 window_show_close = true
 window_show_maximize = false
 window_show_minimize = false
+window_size = [
+    1904,
+    1030,
+]
