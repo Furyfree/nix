@@ -24,10 +24,24 @@ let
   # keep the sensitive layers at higher precision, with the fixed chat
   # templates.
   models = {
-    # MoE, 35B with 3B active, with image input: the strongest model with ~3B
-    # active parameters for coding and agents. Qwen's settings for coding;
-    # agents keep earlier reasoning, which fixes truncated tool calls and lets
-    # the prompt cache be reused.
+    # Qwen3.6's successor at the same size, with image input. Its 11.5 GB
+    # lookup table is read from disk. Qwen's settings for thinking; it keeps
+    # earlier reasoning by default. Its built-in draft mode (spec-type) stays
+    # off, as it crashes CUDA: https://github.com/ggml-org/llama.cpp/issues/33673
+    "qwen4-35b-a3b" = {
+      name = "Qwen4 35B-A3B";
+      output = 32768;
+      settings = {
+        hf-repo = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";
+        temp = 1.0;
+        top-p = 0.95;
+        top-k = 20;
+        min-p = 0;
+      };
+    };
+    # MoE, 35B with 3B active, with image input, for coding and agents. Qwen's
+    # settings for coding; agents keep earlier reasoning, which fixes truncated
+    # tool calls and lets the prompt cache be reused.
     ${agentModel} = {
       name = "Qwen3.6 35B-A3B";
       output = 32768;
