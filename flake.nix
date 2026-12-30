@@ -19,7 +19,7 @@
     };
     # Built against our nixpkgs, as Strata is.
     ardia = {
-      url = "github:ardia-browser/ardia";
+      url = "github:ardia-browser/ardia?dir=packaging/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-wsl = {

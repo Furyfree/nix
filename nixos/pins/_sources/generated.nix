@@ -16,26 +16,26 @@
   };
   claude-desktop = {
     pname = "claude-desktop";
-    version = "20.3155.1";
+    version = "20.10192.1";
     src = fetchurl {
-      url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_20.3155.1_amd64.deb";
-      sha256 = "sha256-tBgsN6OKmKSLSODVePSlr5fsaZT53FkKNIfuDsQnaoI=";
+      url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_20.10192.1_amd64.deb";
+      sha256 = "sha256-DJz/qqGj0PjlK5UDUe65M48RCmfr8qLf7bAXrtBaK2E=";
     };
   };
   computer-use-linux = {
     pname = "computer-use-linux";
-    version = "0.7.77";
+    version = "0.7.78";
     src = fetchurl {
-      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.77/computer-use-linux-x86_64-unknown-linux-gnu";
-      sha256 = "sha256-mnzbtEs0LjAxiTdW5PM4CjIn9Zonobzs3RH07B2xzYg=";
+      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.78/computer-use-linux-x86_64-unknown-linux-gnu";
+      sha256 = "sha256-JbI5P7QLJCRM3eCbgrtl4rXCjcWmvN+BgrC/+KAPcio=";
     };
   };
   computer-use-linux-indicator = {
     pname = "computer-use-linux-indicator";
-    version = "0.7.77";
+    version = "0.7.78";
     src = fetchurl {
-      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.77/computer-use-linux-indicator-x86_64-unknown-linux-gnu";
-      sha256 = "sha256-6et8YIWiv+a6HPwAoloLXgbxZjQN0FY0lm3BJRxhCwM=";
+      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.78/computer-use-linux-indicator-x86_64-unknown-linux-gnu";
+      sha256 = "sha256-RmfTZIIWL+nW6imvN0zu5rpq8dT//1OYa7qDG9Z8S3E=";
     };
   };
   dockur-windows = {
@@ -64,10 +64,10 @@
   };
   photocraft = {
     pname = "photocraft";
-    version = "0.24.6";
+    version = "0.25.0";
     src = fetchurl {
-      url = "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.tar.gz";
-      sha256 = "sha256-tP4llN8UgaPCQ0js+qsmEehZT3Vzc7cJdfWAJjWieFk=";
+      url = "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-linux-x86_64.tar.gz";
+      sha256 = "sha256-P6L9K9YbntdwOyp/q/f+N009vyMYOI/PMGBdB2OSA4w=";
     };
   };
   pods = {

@@ -7,14 +7,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798226400,
-        "narHash": "sha256-PjnHYqTAYBqulrW2Xe9HErXBkTDKeRRBhhlld3yzBZk=",
+        "dir": "packaging/nix",
+        "lastModified": 1798641910,
+        "narHash": "sha256-7+axODmCTiNIG4YOp/iOIsvhmE4WV5q0hhaHGKMOkL4=",
         "owner": "ardia-browser",
         "repo": "ardia",
-        "rev": "3798e9b4677225af82789cdd4faa5abebc40c1af",
+        "rev": "b371004d6ee1d6a2976781feb2fcb554557f6ae4",
         "type": "github"
       },
       "original": {
+        "dir": "packaging/nix",
         "owner": "ardia-browser",
         "repo": "ardia",
         "type": "github"
@@ -43,11 +45,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798081427,
-        "narHash": "sha256-jG8yArUAT/y+3AZhlIkb5jQvKiLwk5zS7Osvq5U5FvY=",
+        "lastModified": 1798625128,
+        "narHash": "sha256-UJsOFe6Ii5MK8bjpIAvvWugGlc5MQIulBgBoJhVvVmI=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "46141248e1f027240150fe3c140c25ec66523efa",
+        "rev": "92be9b8251824b857fdc27ace1b413b00a3a53d3",
         "type": "github"
       },
       "original": {
@@ -63,11 +65,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798120042,
-        "narHash": "sha256-OF24AGNBAzo46raRPbYagAlIXutoG8zq9kwn0zvukt0=",
+        "lastModified": 1798434492,
+        "narHash": "sha256-A9vMSKKByiVxMSOTF5G2j41/QRfhVa3Vaa6WtvkOmMc=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "01dde221faa09bec1d8a34520c7dfba645eacb13",
+        "rev": "2f904fcb274fc2a2e3b297779c995e099ec3375e",
         "type": "github"
       },
       "original": {
@@ -99,11 +101,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798133650,
-        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
+        "lastModified": 1798585937,
+        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
+        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
         "type": "github"
       },
       "original": {
@@ -147,11 +149,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798162124,
-        "narHash": "sha256-BspWYNeMqXfxSPPX5eZLMPTcpTSg/YiOCB3OYfLvTTE=",
+        "lastModified": 1798640864,
+        "narHash": "sha256-ZPFaLOlhqptg2sCvV7BHrFcN0Jv2QhQuoZDHY9GldBU=",
         "owner": "lgse",
         "repo": "strata",
-        "rev": "3ef968e5d0b33133ff002a59b180d7f8ace69413",
+        "rev": "ca71dbd46cac374460d87a19587b69ccb0f92f0c",
         "type": "github"
       },
       "original": {
