@@ -136,7 +136,8 @@ in
       CLAUDE_CODE_SHELL = "/run/current-system/sw/bin/bash";
       GROK_SHELL = "/run/current-system/sw/bin/bash";
       # T3 Code writes its t3code:// link handler with this command; the Nix
-      # package leaves it unset, so the handler would start bare Electron.
+      # package defaults it to its own store path, which changes with every
+      # update, while this one stays the same.
       T3CODE_DESKTOP_LAUNCHER_PATH = "/run/current-system/sw/bin/t3code-desktop";
       # Prefer native Wayland, with X11 as a fallback. GTK does so by itself;
       # nixos/hyprland.nix forces it there only.
@@ -170,9 +171,8 @@ in
       glib
       # The computer-use skill's screenshots.
       grim
-      # Noctalia template hooks, such as LibreOffice's. Python's offline docs
-      # do not build in nixpkgs: https://github.com/Furyfree/nix/issues/158.
-      (removeAttrs python3 [ "doc" ])
+      # Noctalia template hooks, such as LibreOffice's.
+      python3
       bibata-cursors
       papirus-icon-theme
       adw-gtk3
