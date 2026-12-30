@@ -57,3 +57,8 @@ fetch.github = "superultrainc/pods"
 src.github = "dockur/windows"
 src.prefix = "v"
 fetch.url = "https://github.com/dockur/windows/archive/refs/tags/v$ver.tar.gz"
+
+[thorium-reader]
+src.github = "edrlab/thorium-reader"
+src.prefix = "v"
+fetch.url = "https://github.com/edrlab/thorium-reader/releases/download/v$ver/Thorium-$ver-amd64.deb"

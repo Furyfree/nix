@@ -89,4 +89,12 @@
       sha256 = "sha256-hlwAQwX4cE/FVouUoo229s5cKAmgo840oC9iwH/az5g=";
     };
   };
+  thorium-reader = {
+    pname = "thorium-reader";
+    version = "3.5.1";
+    src = fetchurl {
+      url = "https://github.com/edrlab/thorium-reader/releases/download/v3.5.1/Thorium-3.5.1-amd64.deb";
+      sha256 = "sha256-cquVHUljUAtoyRpklsZi8waY3CdCKhsa9yCxz739Mn4=";
+    };
+  };
 }

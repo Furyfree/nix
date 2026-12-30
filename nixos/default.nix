@@ -19,6 +19,7 @@
     ./services.nix
     ./shell.nix
     ./snapper.nix
+    ./thorium.nix
     ./virtualization.nix
     ./voxtype.nix
     ./windows-vm.nix

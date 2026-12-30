@@ -154,5 +154,20 @@
             "url": "https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-linux-x86_64.tar.gz"
         },
         "version": "0.21.0"
+    },
+    "thorium-reader": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "thorium-reader",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-cquVHUljUAtoyRpklsZi8waY3CdCKhsa9yCxz739Mn4=",
+            "type": "url",
+            "url": "https://github.com/edrlab/thorium-reader/releases/download/v3.5.1/Thorium-3.5.1-amd64.deb"
+        },
+        "version": "3.5.1"
     }
 }
