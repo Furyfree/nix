@@ -75,7 +75,6 @@ in
     fastmail-desktop
     woeusb
     jetbrains-toolbox
-    surfer
   ];
 
   nixpkgs.config.allowUnfreePackages = [
