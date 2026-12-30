@@ -36,17 +36,33 @@
     "wowup-cf"
   ];
 
-  # Replaces Lutris' own shortcut: Wine names Battle.net's window after its
-  # .exe, and StartupWMClass gives the bar its icon. Lutris installs the icon.
   home-manager.sharedModules = [
     {
-      xdg.desktopEntries.battlenet = {
-        name = "Battle.net";
-        exec = "env LUTRIS_SKIP_INIT=1 lutris lutris:rungame/battlenet";
-        icon = "lutris_battlenet";
-        categories = [ "Game" ];
-        settings.StartupWMClass = "battle.net.exe";
+      xdg.desktopEntries = {
+        # Replaces Lutris' own shortcut: Wine names Battle.net's window after its
+        # .exe, and StartupWMClass gives the bar its icon. Lutris installs the
+        # icon.
+        battlenet = {
+          name = "Battle.net";
+          exec = "env LUTRIS_SKIP_INIT=1 lutris lutris:rungame/battlenet";
+          icon = "lutris_battlenet";
+          categories = [ "Game" ];
+          settings.StartupWMClass = "battle.net.exe";
+        };
+        # Replaces WowUp's own entry, whose icon is Electron's; the logo inside
+        # the app is right: https://github.com/Furyfree/nix/issues/163.
+        wowup-cf = {
+          name = "WowUp-CF";
+          comment = "World of Warcraft addon updater";
+          exec = "wowup-cf --no-sandbox %U";
+          icon = "wowup-logo";
+          categories = [ "Utility" ];
+          settings.StartupWMClass = "WowUp-CF";
+        };
       };
+      xdg.dataFile."icons/hicolor/512x512/apps/wowup-logo.png".source = "${
+        pkgs.appimageTools.extract { inherit (pkgs.wowup-cf) pname version src; }
+      }/resources/bundle/assets/wowup_logo_cf.png";
     }
   ];
 }
