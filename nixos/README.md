@@ -96,9 +96,8 @@ Obsidian's are missing. Run `systemctl --user restart noctalia`, then
   BookmarkHub and Unhook, and sign in to 1Password. In Settings: Use GTK and
   the system title bar, vertical tabs (expanded), a blank new-tab page, Ctrl+Tab
   through recently used tabs, no saving passwords, no history suggestions in
-  the address bar, Do Not Track, no usage reports, no background apps, no
-  graphics acceleration, and languages and spellcheck in English (UK) and
-  Danish.
+  the address bar, Do Not Track, no usage reports, no background apps, and
+  languages and spellcheck in English (UK) and Danish.
 - Ardia takes its settings from `configs/ardia/config.json`, which wins over
   its Settings page at every start. In its first-run setup, skip the Command
   Line plugin (the Nix package has the same tool) and turn off usage reports;
