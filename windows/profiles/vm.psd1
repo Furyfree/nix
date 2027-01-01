@@ -10,6 +10,8 @@
         'AgileBits.1Password.CLI'
         'ZedIndustries.Zed'
         'PlummersSoftwareLLC.TMOG'
+        # In testing beside Explorer: https://github.com/Furyfree/nix/issues/159.
+        'Koimsurai.Arke'
         # Word, Excel and PowerPoint only, as on the Mac.
         @{
             Id   = 'Microsoft.Office'

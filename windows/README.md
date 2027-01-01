@@ -80,6 +80,7 @@ one with `reg import FILE`.
   nearby-sharing name (System → Nearby sharing); Brave Origin as the default
   browser and PDF reader (Apps → Default apps); on the desktop, each monitor
   at its highest refresh rate (System → Display → Advanced display).
+- Arke: turn on "Open folders in Arke" in Settings → Integration.
 - The wallpaper: put `charcoal-amber-mountain-horizon.jpg` in
   `~\Pictures\Wallpapers`; the next `nswitch` sets it for the desktop and the
   lock screen.
